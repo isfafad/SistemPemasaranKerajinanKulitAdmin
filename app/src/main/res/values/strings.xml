@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">SistemPemasaranKerajinanKulit</string>
+    <string name="title_home">Home</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="company_name">PRIMA SEMESTA ALAM</string>
+    <string name="company_o_temukan">Temukan kerajinan kulit \nberkualitas dengan desain \nmenarik dan elegan</string>
+    <string name="Kelola_Produk">Kelola Produk</string>
+    <string name="company_keterangan_1">Prima Semesta Alam adalah perusahaan yang mengolah kulit menjadi kerajinan yang menarik dan elegan. Kami dipercaya sejak  2020  dan telah menghadirkan berbagai produk berkualitas</string>
+    <string name="company_subjud_tentangkami">Tentang Kami</string>
+    <string name="company_keterangan_2">Berdiri di tengah kekayaan alam Indonesia, Prima Semesta Alam hadir sebagai pelopor dalam industri kerajinan kulit. Dengan mengedepankan keahlian tradisional dan inovasi modern, kami mengolah kulit berkualitas tinggi menjadi karya seni yang memikat hati dan mencerminkan keanggunan sejati.</string>
+    <string name="pesanan">Pesanan</string>
+    <string name="tanggal">Tanggal</string>
+    <string name="nama_user">Nama User</string>
+    <string name="no_telp_user">No Telp User</string>
+    <string name="metode_pembayaran">Metode Pembayaran</string>
+    <string name="riwayat_string_format_tanggal">17/02/2025</string>
+    <string name="riwayat_nama_user">Andi</string>
+    <string name="riwayat_no_telp_user">089514404304</string>
+    <string name="riwayat_metode_pembayaran">COD</string>
+    <string name="detail_pesanan">Detail Pesanan</string>
+    <string name="riwayat_id_pesanan">637293</string>
+    <string name="contoh_tas_kulit_wanita">tas kulit wanita</string>
+    <string name="contoh_jumlah_tas">1</string>
+    <string name="bukti_transfer">Bukti Transfer</string>
+    <string name="cetak_struk">Cetak Struk</string>
+    <string name="titik_dua">:</string>
+    <string name="ongkos_kirim">Ongkos Kirim</string>
+    <string name="pesanan_masuk_ongkir">14000</string>
+    <string name="alamat">Alamat</string>
+    <string name="pesanan_masuk_isi_alamat">Jl. Rajawali no.75 B  Glempang, Kec Maos, Kab Cilacap, Jawa Tengah 53273</string>
+    <string name="total_harga">Total Harga</string>
+    <string name="pesanan_masuk_string_format_total_harga">Rp %1$s</string>
+</resources>

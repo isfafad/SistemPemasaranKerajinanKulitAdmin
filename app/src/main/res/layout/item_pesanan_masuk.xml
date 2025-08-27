@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_gravity="center"
+    android:layout_height="wrap_content"
+    android:background="@drawable/border"
+    android:orientation="horizontal"
+    android:elevation="12dp"
+    android:layout_marginBottom="12dp"
+    android:layout_marginStart="10dp"
+    android:layout_marginEnd="10dp"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:id="@+id/iv_pesanan_masuk_subjud_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        card_view:layout_constraintTop_toTopOf="parent"
+        card_view:layout_constraintStart_toStartOf="parent">
+        <TextView
+            android:id="@+id/iv_pesanan_masuk_subjud_1_statis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textColor="@color/black"
+            android:layout_marginStart="8dp"
+            android:textSize="16sp"
+            card_view:layout_constraintStart_toStartOf="parent"
+            card_view:layout_constraintTop_toTopOf="parent"
+            android:text="@string/pesanan"
+            />
+
+        <TextView
+            android:id="@+id/iv_pesanan_masuk_subjud_1_id"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textColor="@color/black"
+            android:layout_marginStart="8dp"
+            android:textSize="16sp"
+            card_view:layout_constraintStart_toStartOf="parent"
+            card_view:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/riwayat_id_pesanan"
+            />
+
+    </LinearLayout>
+
+    <TableLayout
+        android:id="@+id/tab_pesanan_masuk_subjud_1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginBottom="16dp"
+        card_view:layout_constraintStart_toStartOf="parent"
+        card_view:layout_constraintTop_toBottomOf="@+id/iv_pesanan_masuk_subjud_1">
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:textStyle="bold"
+                android:layout_marginEnd="16dp"
+                android:textSize="12sp"
+                android:text="@string/tanggal" />
+
+            <TextView
+                android:id="@+id/iv_content_pesanan_masuk_tanggal"
+                android:textSize="12sp"
+                tools:text="@string/riwayat_string_format_tanggal" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:textStyle="bold"
+                android:layout_marginEnd="16dp"
+                android:textSize="12sp"
+                android:text="@string/nama_user" />
+
+            <TextView
+                android:id="@+id/iv_content_pesanan_masuk_namaUser"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                tools:text="@string/riwayat_nama_user" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:textStyle="bold"
+                android:layout_marginEnd="16dp"
+                android:textSize="12sp"
+                android:text="@string/no_telp_user" />
+
+            <TextView
+                android:id="@+id/iv_content_pesanan_masuk_noTelpUser"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                tools:text="@string/riwayat_no_telp_user" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:textStyle="bold"
+                android:layout_marginEnd="16dp"
+                android:textSize="12sp"
+                android:text="@string/metode_pembayaran" />
+
+            <TextView
+                android:id="@+id/iv_content_pesanan_masuk_metodePemb"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                tools:text="@string/riwayat_metode_pembayaran" />
+        </TableRow>
+
+    </TableLayout>
+
+    <TextView
+        android:id="@+id/tv_pesanan_masuk_subjud_2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
+        android:textColor="@color/black"
+        android:layout_marginStart="8dp"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        card_view:layout_constraintStart_toStartOf="parent"
+        card_view:layout_constraintTop_toBottomOf="@id/tab_pesanan_masuk_subjud_1"
+        android:text="@string/detail_pesanan"
+        />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvDetailPesanan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="16dp"
+        tools:listitem="@layout/item_detail_pesanan"
+        tools:itemCount="3"
+        card_view:layout_constraintStart_toStartOf="parent"
+        card_view:layout_constraintTop_toBottomOf="@+id/tv_pesanan_masuk_subjud_2" />
+
+    <TableLayout
+        android:id="@+id/tab_pesanan_masuk_subjud_3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginBottom="16dp"
+        card_view:layout_constraintStart_toStartOf="parent"
+        card_view:layout_constraintTop_toBottomOf="@+id/rvDetailPesanan">
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:textColor="@color/black"
+                android:layout_marginEnd="16dp"
+                android:textSize="16sp"
+                android:text="@string/ongkos_kirim" />
+
+            <TextView
+                android:id="@+id/iv_content_ongkos_kirim"
+                android:textSize="12sp"
+                tools:text="@string/pesanan_masuk_ongkir" />
+        </TableRow>
+    </TableLayout>
+
+    <TextView
+        android:id="@+id/tv_pesanan_masuk_subjud_4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
+        android:textColor="@color/black"
+        android:layout_marginStart="8dp"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        card_view:layout_constraintStart_toStartOf="parent"
+        card_view:layout_constraintTop_toBottomOf="@id/tab_pesanan_masuk_subjud_3"
+        android:text="@string/alamat"
+        />
+
+    <TextView
+        android:id="@+id/tv_pesanan_masuk_subjud_4_sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/plus_jakarta_sans_medium"
+        android:textColor="@color/black"
+        android:layout_marginStart="8dp"
+        android:textSize="12sp"
+        card_view:layout_constraintStart_toStartOf="parent"
+        card_view:layout_constraintTop_toBottomOf="@id/tv_pesanan_masuk_subjud_4"
+        tools:text="@string/pesanan_masuk_isi_alamat"
+        />
+
+    <TextView
+        android:id="@+id/tv_pesanan_masuk_subjud_5"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
+        android:textColor="@color/black"
+        android:layout_marginStart="8dp"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        card_view:layout_constraintStart_toStartOf="parent"
+        card_view:layout_constraintTop_toBottomOf="@id/tv_pesanan_masuk_subjud_4_sub"
+        android:text="@string/total_harga"
+        />
+
+    <TextView
+        android:id="@+id/tv_pesanan_masuk_subjud_5_sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/plus_jakarta_sans_medium"
+        android:textColor="@color/black"
+        android:layout_marginStart="8dp"
+        android:textSize="12sp"
+        card_view:layout_constraintStart_toStartOf="parent"
+        card_view:layout_constraintTop_toBottomOf="@id/tv_pesanan_masuk_subjud_5"
+        android:text="@string/pesanan_masuk_string_format_total_harga"
+        />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="16dp"
+        card_view:layout_constraintBottom_toBottomOf="parent"
+        card_view:layout_constraintEnd_toEndOf="parent"
+        card_view:layout_constraintStart_toStartOf="parent"
+        card_view:layout_constraintTop_toBottomOf="@+id/tv_pesanan_masuk_subjud_5_sub">
+
+        <ImageButton
+            android:id="@+id/btn_riwayat_chat"
+            android:layout_width="wrap_content"
+            android:layout_height="35dp"
+            android:layout_marginEnd="8dp"
+            android:layout_toStartOf="@+id/btn_riwayat_bukti_transfer"
+            android:textSize="12sp"
+            android:background="@drawable/btn_chat"
+            android:layout_alignParentTop="true"
+            android:textAllCaps="false"
+            android:textColor="@color/black"/>
+
+        <ImageButton
+            android:id="@+id/btn_riwayat_bukti_transfer"
+            android:layout_width="wrap_content"
+            android:layout_height="35dp"
+            android:layout_marginEnd="8dp"
+            android:layout_toStartOf="@+id/btn_riwayat_cetak_struk"
+            android:textSize="12sp"
+            android:background="@drawable/btn_bukti_transfer"
+            android:layout_alignParentTop="true"
+            android:textAllCaps="false"
+            android:textColor="@color/black"/>
+
+        <ImageButton
+            android:id="@+id/btn_riwayat_cetak_struk"
+            android:layout_width="wrap_content"
+            android:layout_height="35dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="1dp"
+            android:textSize="17sp"
+            android:layout_alignParentTop="true"
+            android:background="@drawable/btn_beri_status"
+            android:textAllCaps="false" />
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
