@@ -31,4 +31,15 @@
     <string name="pesanan_masuk_isi_alamat">Jl. Rajawali no.75 B  Glempang, Kec Maos, Kab Cilacap, Jawa Tengah 53273</string>
     <string name="total_harga">Total Harga</string>
     <string name="pesanan_masuk_string_format_total_harga">Rp %1$s</string>
+    <string name="company_mengapa_memilih_kami">Mengapa Memilih Kami</string>
+    <string name="company_keterangan_mengapa_memilih_kami_subpoin1">Kami sudah teruji menghasilkan produk kerajinan kulit asli berkualitas dari tangan-tangan terampil</string>
+    <string name="company_kualitas_terbaik">Kualitas Terbaik</string>
+    <string name="company_keberlanjutan">Keberlanjutan</string>
+    <string name="company_keterangan_mengapa_memilih_kami_subpoin2">Memilih bahan baku dari sumber yang berkelanjutan untuk mendukung kelestarian lingkungan</string>
+    <string name="company_pemberdayaan_masyarakat">Pemberdayaan Masyarakat</string>
+    <string name="company_keterangan_mengapa_memilih_kami_subpoin3">Memberikan kesempatan kerja bagi masyarakat lokal serta mendukung pengembangan keterampilan dan kesejahteraan mereka</string>
+    <string name="company_inovasi">Inovasi</string>
+    <string name="company_keterangan_mengapa_memilih_kami_subpoin4">Terus berinovasi dalam desain dan teknik produksi untuk menghadirkan produk yang unik, fungsional, dan berkualitas tinggi.</string>
+    <string name="company_produk_kami">Produk Kami</string>
+    <string name="company_testimoni_pelanggan">Testimoni Pelanggan</string>
 </resources>
