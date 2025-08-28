@@ -81,7 +81,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="8dp"
-            android:src="@drawable/notes"
+            android:src="@drawable/ic_notes"
             />
         <TextView
             android:id="@+id/tv_company_poin1_mengapa_memilih_kami"
@@ -127,7 +127,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="8dp"
-            android:src="@drawable/notes"
+            android:src="@drawable/ic_notes"
             />
         <TextView
             android:id="@+id/tv_company_poin2_mengapa_memilih_kami"
@@ -172,7 +172,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="8dp"
-            android:src="@drawable/notes"
+            android:src="@drawable/ic_notes"
             />
         <TextView
             android:id="@+id/tv_company_poin3_mengapa_memilih_kami"
@@ -217,7 +217,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="8dp"
-            android:src="@drawable/notes"
+            android:src="@drawable/ic_notes"
             />
         <TextView
             android:id="@+id/tv_company_poin4_mengapa_memilih_kami"
