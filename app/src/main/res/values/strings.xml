@@ -57,4 +57,5 @@
     <string name="company_buka">Senin - Jum’at 09:00 - 17:00</string>
     <string name="title_manage_product">Kelola Produk</string>
     <string name="title_profile">Profil</string>
+    <string name="kelola_produk_tambah_produk">Tambah Produk Baru</string>
 </resources>
