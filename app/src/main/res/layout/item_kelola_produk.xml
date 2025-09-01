@@ -23,7 +23,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
-            android:src="@drawable/ic_notes"
+            android:src="@drawable/ex_kelola_produk"
             />
         <TextView
             android:id="@+id/tv_company_poin1_mengapa_memilih_kami"
