@@ -107,8 +107,12 @@
     <string name="edit_harga">Harga :</string>
     <string name="Rp">Rp.</string>
     <string name="edit_hint_harga">Masukkan Harga</string>
-    <string name="edit_beratproduk">Berat (Dalam Gram)</string>
+    <string name="edit_beratproduk">Berat (Dalam Gram) : </string>
     <string name="edit_hint_berat_produk">Masukkan Berat Produk</string>
-    <string name="edit_kategori">Kategori</string>
+    <string name="edit_kategori">Kategori : </string>
     <string name="edit_hint_kategori_produk">Pilih Kategori Produk</string>
+    <string name="edit_detail_produk">Detail Produk : </string>
+    <string name="edit_gambar">"Gambar : "</string>
+    <string name="edit_stok">"Stok : "</string>
+    <string name="tambahkan_produk">Tambahkan Produk</string>
 </resources>
