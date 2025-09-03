@@ -13,7 +13,7 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:context=".ui.EditProductActivity">
+        tools:context=".ui.AddProductActivity">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/appbar_edit_product"
@@ -70,19 +70,19 @@
         <EditText
             android:id="@+id/et_nama"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:padding="7dp"
+            android:layout_height="43dp"
+            android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
             android:layout_marginTop="10dp"
             android:layout_marginStart="40dp"
             android:layout_marginEnd="40dp"
             android:background="@drawable/border_edit"
             android:textSize="15sp"
             android:inputType="text"
-            android:hint="@string/edit_hint_nama_produk"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             app:layout_constraintTop_toBottomOf="@+id/tv_edit_nama_produk"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="@string/edit_isi_nama_produk"/>
 
         <TextView
             android:id="@+id/tv_edit_harga"
@@ -122,13 +122,13 @@
             <EditText
                 android:id="@+id/et_harga"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="7dp"
+                android:layout_height="43dp"
+                android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
                 android:background="@drawable/border_edit"
                 android:inputType="text"
                 android:textSize="15sp"
-                android:hint="@string/edit_hint_harga"
-                android:fontFamily="@font/plus_jakarta_sans_bold"/>
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                tools:text="@string/edit_isi_harga"/>
         </LinearLayout>
 
         <TextView
@@ -150,19 +150,19 @@
         <EditText
             android:id="@+id/et_berat"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:padding="7dp"
+            android:layout_height="43dp"
+            android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
             android:layout_marginTop="10dp"
             android:layout_marginStart="40dp"
             android:layout_marginEnd="40dp"
             android:background="@drawable/border_edit"
-            android:textSize="15sp"
+            android:textSize="14sp"
             android:inputType="text"
-            android:hint="@string/edit_hint_berat_produk"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             app:layout_constraintTop_toBottomOf="@+id/tv_edit_berat"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="@string/edit_isi_berat_produk"/>
 
         <TextView
             android:id="@+id/tv_edit_kategori"
@@ -183,19 +183,19 @@
         <EditText
             android:id="@+id/et_kategori"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:padding="7dp"
+            android:layout_height="43dp"
+            android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
             android:layout_marginTop="10dp"
             android:layout_marginStart="40dp"
             android:layout_marginEnd="40dp"
             android:background="@drawable/border_edit"
             android:textSize="15sp"
             android:inputType="text"
-            android:hint="@string/edit_hint_kategori_produk"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             app:layout_constraintTop_toBottomOf="@+id/tv_edit_kategori"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="@string/edit_isi_kategori_produk"/>
 
         <TextView
             android:id="@+id/tv_edit_detail_kategori"
@@ -217,17 +217,19 @@
             android:id="@+id/et_detail_produk"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:minLines="6"
             android:layout_marginStart="40dp"
             android:layout_marginEnd="40dp"
-            android:padding="70dp"
+            android:padding="16dp"
             android:background="@drawable/border_edit"
-            android:textSize="15sp"
-            android:inputType="text"
-            android:hint="@string/edit_hint_kategori_produk"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textSize="12sp"
+            android:inputType="textMultiLine"
+            android:gravity="top|start"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
             app:layout_constraintTop_toBottomOf="@+id/tv_edit_detail_kategori"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            tools:text="@string/edit_isi_detail_produk"
             />
 
         <TextView

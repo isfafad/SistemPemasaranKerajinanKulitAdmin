@@ -115,4 +115,11 @@
     <string name="edit_gambar">"Gambar : "</string>
     <string name="edit_stok">"Stok : "</string>
     <string name="tambahkan_produk">Tambahkan Produk</string>
+    <string name="edit_isi_nama_produk">Dompet Pria - Kulit Buaya</string>
+    <string name="edit_isi_harga">200.0000</string>
+    <string name="edit_isi_berat_produk">200</string>
+    <string name="edit_isi_detail_produk">Constructed with high-quality silicone material, the Loop Silicone Strong Magnetic Watch ensures a comfortable and secure fit on your wrist. The soft and flexible silicone is gentle on the skin, making it ideal for extended wear. Its lightweight design allows for a seamless blend of comfort and durability.</string>
+    <string name="edit_isi_kategori_produk">Dompet</string>
+    <string name="edit_produk">Edit Produk</string>
+    <string name="hapus_produk">Hapus Produk</string>
 </resources>

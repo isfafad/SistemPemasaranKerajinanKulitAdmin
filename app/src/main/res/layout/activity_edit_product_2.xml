@@ -40,32 +40,81 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:layout_marginStart="40dp"
+        android:padding="10dp"
         app:layout_constraintTop_toBottomOf="@+id/tv_edit_stok"
         app:layout_constraintStart_toStartOf="parent"
         android:background="@drawable/quantity_background">
 
-        <Button
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+        <ImageButton
+            android:id="@+id/btn_minus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/btn_minus"
+            android:background="@android:color/transparent"/>
+
+        <TextView
+            android:id="@+id/tv_jumlah"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="4"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"/>
+
+        <ImageButton
+            android:id="@+id/btn_plus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/btn_plus"
+            android:background="@android:color/transparent"/>
+
     </LinearLayout>
 
-<!--    <Button-->
-<!--        android:id="@+id/btn_tambahkan_produk"-->
-<!--        android:layout_width="0dp"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginTop="10dp"-->
-<!--        android:textColor="@color/white"-->
-<!--        android:textSize="14sp"-->
-<!--        android:layout_marginStart="40dp"-->
-<!--        android:layout_marginEnd="40dp"-->
-<!--        android:text="@string/tambahkan_produk"-->
-<!--        android:fontFamily="@font/plus_jakarta_sans_bold"-->
-<!--        android:textAllCaps="false"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/ll_edit_stok"-->
-<!--        android:background="@drawable/border_btn"-->
-<!--        app:backgroundTint="@color/hijau_primary">-->
-<!--    </Button>-->
+    <LinearLayout
+        android:id="@+id/ll_btn_edit_hapus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        app:layout_constraintTop_toBottomOf="@+id/ll_edit_stok"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btn_edit_produk"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:text="@string/edit_produk"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
+            android:background="@drawable/border_btn"
+            app:backgroundTint="@color/hijau_primary">
+        </Button>
+
+        <Button
+            android:id="@+id/btn_hapus_produk"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:text="@string/hapus_produk"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
+            android:background="@drawable/border_btn"
+            app:backgroundTint="@color/merah_bata">
+        </Button>
+
+    </LinearLayout>
 
 </merge>
