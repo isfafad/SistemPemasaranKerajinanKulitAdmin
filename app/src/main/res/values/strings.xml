@@ -122,4 +122,7 @@
     <string name="edit_isi_kategori_produk">Dompet</string>
     <string name="edit_produk">Edit Produk</string>
     <string name="hapus_produk">Hapus Produk</string>
+    <string name="admin">Admin</string>
+    <string name="bukti_transfer_catatan">Catatan : \nIni merupakan Bukti Transfer  untuk  pembeli yang menggunakan metode pembayaran pesan paket</string>
+    <string name="beri_status_catatan">Catatan : \nPemberian status bersifat final (tidak bisa diubah). Oleh karena itu pertimbangkan terlebih dahulu sebelum menekan tombol</string>
 </resources>
