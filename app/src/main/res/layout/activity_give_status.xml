@@ -20,6 +20,161 @@
         android:text="@string/beri_status_catatan"
         />
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraint_BeriStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/border_beri_status"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginTop="30dp"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="20dp"
+
+        app:layout_constraintTop_toBottomOf="@+id/tv_bukti_transfer_catatan"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TableLayout
+            android:id="@+id/tab_beri_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_marginEnd="16dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    android:text="@string/id_pesanan" />
+
+                <TextView
+                    android:layout_marginEnd="16dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    android:text=":" />
+
+                <TextView
+                    android:id="@+id/iv_content_id_pesanan"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    tools:text="@string/riwayat_id_pesanan"
+                    android:textStyle="bold"/>
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_marginEnd="16dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    android:text="@string/tanggal" />
+
+                <TextView
+                    android:layout_marginEnd="16dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    android:text=":" />
+
+                <TextView
+                    android:id="@+id/iv_content_riwayat_tanggal"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    tools:text="@string/riwayat_string_format_tanggal" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_marginEnd="16dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    android:text="@string/nama_user" />
+
+                <TextView
+                    android:layout_marginEnd="16dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    android:text=":" />
+
+                <TextView
+                    android:id="@+id/iv_content_riwayat_namaUser"
+                    android:layout_weight="1"
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    tools:text="@string/riwayat_nama_user" />
+            </TableRow>
+        </TableLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_btn_gagal_diterima"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            app:layout_constraintTop_toBottomOf="@+id/tab_beri_status"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <Button
+                android:id="@+id/btn_pesanan_gagal"
+                android:layout_width="0dp"
+                android:layout_height="41dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:text="@string/Gagal"
+                android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                android:textAllCaps="false"
+                android:background="@drawable/border_btn_v2"
+                app:backgroundTint="@color/merah_gagal"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="0">
+            </Button>
+
+            <Button
+                android:id="@+id/btn_pesanan_diterima"
+                android:layout_width="0dp"
+                android:layout_height="41dp"
+                android:layout_weight="1"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:text="@string/diterima"
+                android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                android:textAllCaps="false"
+                android:background="@drawable/border_btn_v2"
+                app:backgroundTint="@color/hijau_setuju"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="0">
+            </Button>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

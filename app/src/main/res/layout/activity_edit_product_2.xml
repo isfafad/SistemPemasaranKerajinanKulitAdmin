@@ -97,7 +97,8 @@
             android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textAllCaps="false"
             android:background="@drawable/border_btn"
-            app:backgroundTint="@color/hijau_primary">
+            app:backgroundTint="@color/hijau_primary"
+            android:letterSpacing="0">
         </Button>
 
         <Button
@@ -112,7 +113,8 @@
             android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textAllCaps="false"
             android:background="@drawable/border_btn"
-            app:backgroundTint="@color/merah_bata">
+            app:backgroundTint="@color/merah_bata"
+            android:letterSpacing="0">
         </Button>
 
     </LinearLayout>

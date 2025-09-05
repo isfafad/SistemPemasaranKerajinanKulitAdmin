@@ -87,7 +87,8 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/iv_produk_dompet"
                 android:background="@drawable/border_btn"
-                app:backgroundTint="@color/hijau_primary">
+                app:backgroundTint="@color/hijau_primary"
+                android:letterSpacing="0">
             </Button>
 
             <TextView

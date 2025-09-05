@@ -50,7 +50,7 @@
     <string name="company_pelanggan3">Anita K. dari Bali</string>
     <string name="company_livechat">Punya ide lain? Kalian bisa request sesuai yang kalian inginkan loh, klik livechat dibawah ini</string>
     <string name="live_chat">Live Chat</string>
-    <string name="kelola_produk">Kelola Produk</string>
+    <string name="kelola_produk">Kelola  Produk</string>
     <string name="company_hubungi_kami">Hubungi Kami</string>
     <string name="company_no_hp">+62816-906-169</string>
     <string name="company_alamat">Jl. Wiguna Selatan Indah V No.1, Surabaya</string>
@@ -114,15 +114,18 @@
     <string name="edit_detail_produk">Detail Produk : </string>
     <string name="edit_gambar">"Gambar : "</string>
     <string name="edit_stok">"Stok : "</string>
-    <string name="tambahkan_produk">Tambahkan Produk</string>
+    <string name="tambahkan_produk">Tambahkan  Produk</string>
     <string name="edit_isi_nama_produk">Dompet Pria - Kulit Buaya</string>
     <string name="edit_isi_harga">200.0000</string>
     <string name="edit_isi_berat_produk">200</string>
     <string name="edit_isi_detail_produk">Constructed with high-quality silicone material, the Loop Silicone Strong Magnetic Watch ensures a comfortable and secure fit on your wrist. The soft and flexible silicone is gentle on the skin, making it ideal for extended wear. Its lightweight design allows for a seamless blend of comfort and durability.</string>
     <string name="edit_isi_kategori_produk">Dompet</string>
-    <string name="edit_produk">Edit Produk</string>
-    <string name="hapus_produk">Hapus Produk</string>
+    <string name="edit_produk">Edit  Produk</string>
+    <string name="hapus_produk">Hapus  Produk</string>
     <string name="admin">Admin</string>
     <string name="bukti_transfer_catatan">Catatan : \nIni merupakan Bukti Transfer  untuk  pembeli yang menggunakan metode pembayaran pesan paket</string>
     <string name="beri_status_catatan">Catatan : \nPemberian status bersifat final (tidak bisa diubah). Oleh karena itu pertimbangkan terlebih dahulu sebelum menekan tombol</string>
+    <string name="diterima">Diterima</string>
+    <string name="Gagal">Gagal</string>
+    <string name="id_pesanan">Id Pesanan</string>
 </resources>
