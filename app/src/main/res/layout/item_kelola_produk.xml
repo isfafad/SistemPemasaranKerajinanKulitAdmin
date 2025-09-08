@@ -2,12 +2,11 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="80dp"
-    android:layout_marginBottom="12dp"
-    android:layout_marginStart="10dp"
-    android:layout_marginEnd="10dp"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="12dp"
+    android:layout_marginStart="35dp"
+    android:layout_marginEnd="35dp"
     android:background="@drawable/border_kelola_produk"
-    android:padding="20dp"
     android:elevation="20dp">
 
     <LinearLayout
@@ -15,25 +14,43 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="40dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent">
         <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:id="@+id/iv_kelola_produk_gambar"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
             android:layout_marginEnd="8dp"
             android:src="@drawable/ex_kelola_produk"
             />
-        <TextView
-            android:id="@+id/tv_company_poin1_mengapa_memilih_kami"
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
-            android:textSize="14sp"
-            android:textAlignment="gravity"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:text="@string/company_kualitas_terbaik"/>
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="3dp"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/iv_kelola_produk_nama"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:layout_marginTop="28dp"
+                android:textSize="14sp"
+                android:textAlignment="gravity"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/kelola_produk_item_nama"/>
+            <TextView
+                android:id="@+id/iv_kelola_produk_harga"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:layout_marginTop="4dp"
+                android:textSize="13sp"
+                android:textAlignment="gravity"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:text="@string/kelola_produk_item_harga"/>
+        </LinearLayout>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

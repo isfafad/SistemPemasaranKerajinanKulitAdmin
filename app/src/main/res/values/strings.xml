@@ -128,4 +128,11 @@
     <string name="diterima">Diterima</string>
     <string name="Gagal">Gagal</string>
     <string name="id_pesanan">Id Pesanan</string>
+    <string name="kelola_produk_item_nama">Sabuk - Kulit Piton Coklat</string>
+    <string name="kelola_produk_item_harga">Rp. 150.000</string>
+    <string name="struk_pembatas">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</string>
+    <string name="struk_tanggal">2025-03-16</string>
+    <string name="struk_waktu">09:54:30</string>
+    <string name="struk_total_suatu_produk_pesanan">1</string>
+    <string name="struk_harga_produk_pesanan">125000</string>
 </resources>

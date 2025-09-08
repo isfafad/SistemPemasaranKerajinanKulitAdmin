@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:card_view="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_gravity="center"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_gravity="center"
     android:background="@drawable/border"
     android:orientation="horizontal"
     android:elevation="12dp"
@@ -71,6 +71,12 @@
                 android:text="@string/tanggal" />
 
             <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:text=":" />
+
+            <TextView
                 android:id="@+id/iv_content_riwayat_tanggal"
                 android:textSize="12sp"
                 tools:text="@string/riwayat_string_format_tanggal" />
@@ -86,6 +92,12 @@
                 android:layout_marginEnd="16dp"
                 android:textSize="12sp"
                 android:text="@string/nama_user" />
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:text=":" />
 
             <TextView
                 android:id="@+id/iv_content_riwayat_namaUser"
@@ -106,6 +118,12 @@
                 android:text="@string/no_telp_user" />
 
             <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:text=":" />
+
+            <TextView
                 android:id="@+id/iv_content_riwayat_noTelpUser"
                 android:layout_weight="1"
                 android:textSize="12sp"
@@ -122,6 +140,12 @@
                 android:layout_marginEnd="16dp"
                 android:textSize="12sp"
                 android:text="@string/metode_pembayaran" />
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:text=":" />
 
             <TextView
                 android:id="@+id/iv_content_riwayat_metodePemb"
@@ -152,7 +176,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginStart="20dp"
+        android:layout_marginStart="8dp"
         android:layout_marginBottom="16dp"
         tools:listitem="@layout/item_detail_pesanan"
         tools:itemCount="3"

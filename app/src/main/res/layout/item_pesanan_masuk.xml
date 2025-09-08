@@ -71,6 +71,12 @@
                 android:text="@string/tanggal" />
 
             <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:text=":" />
+
+            <TextView
                 android:id="@+id/iv_content_pesanan_masuk_tanggal"
                 android:textSize="12sp"
                 tools:text="@string/riwayat_string_format_tanggal" />
@@ -86,6 +92,12 @@
                 android:layout_marginEnd="16dp"
                 android:textSize="12sp"
                 android:text="@string/nama_user" />
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:text=":" />
 
             <TextView
                 android:id="@+id/iv_content_pesanan_masuk_namaUser"
@@ -106,6 +118,12 @@
                 android:text="@string/no_telp_user" />
 
             <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:text=":" />
+
+            <TextView
                 android:id="@+id/iv_content_pesanan_masuk_noTelpUser"
                 android:layout_weight="1"
                 android:textSize="12sp"
@@ -122,6 +140,12 @@
                 android:layout_marginEnd="16dp"
                 android:textSize="12sp"
                 android:text="@string/metode_pembayaran" />
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:text=":" />
 
             <TextView
                 android:id="@+id/iv_content_pesanan_masuk_metodePemb"
