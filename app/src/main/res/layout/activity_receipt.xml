@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.ReceiptActivity">
+    tools:context="com.example.sistempemasarankerajinankulitdosen.ui.ReceiptActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar_edit_product"
@@ -127,32 +127,101 @@
             app:layout_constraintStart_toStartOf="parent"
             />
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_struk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            tools:listitem="@layout/item_struk_pesanan"
+            tools:itemCount="3"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_struk_pembatas_2"
+            />
+
         <TextView
-            android:id="@+id/tv_struk_nama_produk"
+            android:id="@+id/tv_pembatas_3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/struk_pembatas"
             android:fontFamily="@font/plus_jakarta_sans_medium"
             android:textColor="@color/black"
             android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@+id/cl_struk_1"
+            app:layout_constraintTop_toBottomOf="@+id/rv_struk"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             />
 
-<!--        <androidx.recyclerview.widget.RecyclerView-->
-<!--            android:id="@+id/rvStruk"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginTop="5dp"-->
-<!--            android:layout_marginEnd="16dp"-->
-<!--            android:layout_marginStart="8dp"-->
-<!--            android:layout_marginBottom="16dp"-->
-<!--            tools:listitem="@layout/item_struk_pesanan"-->
-<!--            tools:itemCount="3"-->
-<!--            app:layout_constraintStart_toStartOf="parent"-->
-<!--            app:layout_constraintTop_toBottomOf="@+id/tv_struk_nama_produk" />-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_struk_subtotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/tv_pembatas_3">
+            <TextView
+                android:id="@+id/struk_subtotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/struk_subtotal"
+                android:textColor="@color/black"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+            <TextView
+                android:id="@+id/struk_harga_subtotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/struk_string_format_subtotal"
+                android:textColor="@color/black"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_struk_total"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/cl_struk_subtotal">
+            <TextView
+                android:id="@+id/struk_total"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/struk_total"
+                android:textColor="@color/black"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+            <TextView
+                android:id="@+id/struk_harga_total"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/struk_string_format_subtotal"
+                android:textColor="@color/black"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_struk_metode_pemb"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/cl_struk_total">
+            <TextView
+                android:id="@+id/struk_metode_pemb"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/struk_metode_pemb"
+                android:textColor="@color/black"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+            <TextView
+                android:id="@+id/struk_isi_metode_pemb"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/cod"
+                android:textColor="@color/black"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

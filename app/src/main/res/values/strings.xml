@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SistemPemasaranKerajinanKulit</string>
+    <string name="app_name">SistemPemasaranKerajinanKulitDosen</string>
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
@@ -135,4 +135,10 @@
     <string name="struk_waktu">09:54:30</string>
     <string name="struk_total_suatu_produk_pesanan">1</string>
     <string name="struk_harga_produk_pesanan">125000</string>
+    <string name="struk_subtotal">Sub Total</string>
+    <string name="struk_string_format_harga_produk">Rp %1$s</string>
+    <string name="struk_string_format_subtotal">Rp %1$s</string>
+    <string name="struk_total">Total</string>
+    <string name="struk_metode_pemb">Metode Pembayaran</string>
+    <string name="cod">COD</string>
 </resources>

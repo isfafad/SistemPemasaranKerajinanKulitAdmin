@@ -1,4 +1,4 @@
-package com.example.sistempemasarankerajinankulit.ui.manage_product
+package com.example.sistempemasarankerajinankulitdosen.ui.manage_product
 
 import androidx.lifecycle.ViewModel
 

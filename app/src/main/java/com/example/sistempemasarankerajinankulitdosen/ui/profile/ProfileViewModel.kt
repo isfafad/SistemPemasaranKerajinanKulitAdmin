@@ -1,4 +1,4 @@
-package com.example.sistempemasarankerajinankulit.ui.profile
+package com.example.sistempemasarankerajinankulitdosen.ui.profile
 
 import androidx.lifecycle.ViewModel
 

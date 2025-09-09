@@ -1,4 +1,4 @@
-package com.example.sistempemasarankerajinankulit.ui.manage_product
+package com.example.sistempemasarankerajinankulitdosen.ui.manage_product
 
 import androidx.fragment.app.viewModels
 import android.os.Bundle
@@ -6,7 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.example.sistempemasarankerajinankulit.R
+import com.example.sistempemasarankerajinankulitdosen.R
 
 class ManageProductFragment : Fragment() {
 
