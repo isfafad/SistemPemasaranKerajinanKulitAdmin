@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.example.sistempemasarankerajinankulitdosen.ui.ReceiptActivity">
+    tools:context="com.isfa.sistempemasarankerajinankulitdosen.ui.ReceiptActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar_edit_product"

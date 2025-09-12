@@ -13,7 +13,7 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:context="com.example.sistempemasarankerajinankulitdosen.ui.AddProductActivity">
+        tools:context="com.isfa.sistempemasarankerajinankulitdosen.ui.AddProductActivity">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/appbar_edit_product"
@@ -180,22 +180,19 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_berat"/>
 
-        <EditText
-            android:id="@+id/et_kategori"
-            android:layout_width="0dp"
+        <Spinner
+            android:id="@+id/spinner_kategori"
+            android:layout_width="match_parent"
             android:layout_height="43dp"
             android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
             android:layout_marginTop="10dp"
             android:layout_marginStart="40dp"
             android:layout_marginEnd="40dp"
-            android:background="@drawable/border_edit"
             android:textSize="15sp"
-            android:inputType="text"
             android:fontFamily="@font/plus_jakarta_sans_medium"
-            app:layout_constraintTop_toBottomOf="@+id/tv_edit_kategori"
+            android:background="@drawable/spinner_background_with_arrow"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            tools:text="@string/edit_isi_kategori_produk"/>
+            app:layout_constraintTop_toBottomOf="@+id/tv_edit_kategori" />
 
         <TextView
             android:id="@+id/tv_edit_detail_kategori"
@@ -211,7 +208,7 @@
             android:text="@string/edit_detail_produk"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_kategori"/>
+            app:layout_constraintTop_toBottomOf="@id/spinner_kategori"/>
 
         <EditText
             android:id="@+id/et_detail_produk"

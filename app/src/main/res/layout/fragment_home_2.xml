@@ -61,7 +61,7 @@
         android:layout_marginEnd="40dp"
         android:textAlignment="gravity"
         android:fontFamily="@font/plus_jakarta_sans_regular"
-        android:text="@string/company_keterangan_mengapa_memilih_kami_subpoin1"
+        android:text="@string/company_keterangan_mengapa_memilih_kami"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_company_mengapa_memilih_kami"/>

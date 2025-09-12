@@ -13,7 +13,7 @@
         android:id="@+id/main_add_activity"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:context="com.example.sistempemasarankerajinankulitdosen.ui.AddProductActivity">
+        tools:context="com.isfa.sistempemasarankerajinankulitdosen.ui.AddProductActivity">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/appbar_add_product"
@@ -180,22 +180,20 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_berat_add"/>
 
-        <EditText
-            android:id="@+id/et_kategori_add"
-            android:layout_width="0dp"
+        <Spinner
+            android:id="@+id/spinner_kategori_add"
+            android:layout_width="match_parent"
             android:layout_height="43dp"
             android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
             android:layout_marginTop="10dp"
             android:layout_marginStart="40dp"
             android:layout_marginEnd="40dp"
-            android:background="@drawable/border_edit"
             android:textSize="15sp"
-            android:inputType="text"
             android:hint="@string/edit_hint_kategori_produk"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            app:layout_constraintTop_toBottomOf="@+id/tv_add_kategori"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
+            android:background="@drawable/spinner_background_with_arrow"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            app:layout_constraintTop_toBottomOf="@+id/tv_add_kategori" />
 
         <TextView
             android:id="@+id/tv_add_detail_kategori"
@@ -211,7 +209,7 @@
             android:text="@string/edit_detail_produk"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_kategori_add"/>
+            app:layout_constraintTop_toBottomOf="@id/spinner_kategori_add"/>
 
         <EditText
             android:id="@+id/et_detail_produk_add"
@@ -220,12 +218,13 @@
             android:minLines="6"
             android:layout_marginStart="40dp"
             android:layout_marginEnd="40dp"
+            android:layout_marginTop="10dp"
             android:padding="16dp"
             android:background="@drawable/border_edit"
             android:textSize="15sp"
             android:inputType="textMultiLine"
             android:gravity="top|start"
-            android:hint="@string/edit_hint_kategori_produk"
+            android:hint="@string/edit_hint_detail"
             android:fontFamily="@font/plus_jakarta_sans_bold"
             app:layout_constraintTop_toBottomOf="@+id/tv_add_detail_kategori"
             app:layout_constraintStart_toStartOf="parent"

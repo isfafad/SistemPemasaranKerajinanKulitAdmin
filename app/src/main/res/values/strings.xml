@@ -32,7 +32,7 @@
     <string name="total_harga">Total Harga</string>
     <string name="pesanan_masuk_string_format_total_harga">Rp %1$s</string>
     <string name="company_mengapa_memilih_kami">Mengapa Memilih Kami</string>
-    <string name="company_keterangan_mengapa_memilih_kami_subpoin1">Kami sudah teruji menghasilkan produk kerajinan kulit asli berkualitas dari tangan-tangan terampil</string>
+    <string name="company_keterangan_mengapa_memilih_kami_subpoin1">Menghasilkan produk berkualitas tinggi sesuai standar internasional</string>
     <string name="company_kualitas_terbaik">Kualitas Terbaik</string>
     <string name="company_keberlanjutan">Keberlanjutan</string>
     <string name="company_keterangan_mengapa_memilih_kami_subpoin2">Memilih bahan baku dari sumber yang berkelanjutan untuk mendukung kelestarian lingkungan</string>
@@ -141,4 +141,8 @@
     <string name="struk_total">Total</string>
     <string name="struk_metode_pemb">Metode Pembayaran</string>
     <string name="cod">COD</string>
+    <string name="company_keterangan_mengapa_memilih_kami">Kami sudah teruji menghasilkan produk kerajinan kulit asli berkualitas dari tangan-tangan terampil</string>
+    <string name="tas_kulit_wanita">"Tas Kulit Wanita "</string>
+    <string name="dua">2</string>
+    <string name="edit_hint_detail">Detail Produk</string>
 </resources>

@@ -7,31 +7,31 @@
 
     <fragment
         android:id="@+id/navigation_home"
-        android:name="com.example.sistempemasarankerajinankulitdosen.ui.home.HomeFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitdosen.ui.home.HomeFragment"
         android:label="@string/title_home"
         tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/navigation_dashboard"
-        android:name="com.example.sistempemasarankerajinankulitdosen.ui.dashboard.DashboardFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitdosen.ui.dashboard.DashboardFragment"
         android:label="@string/title_dashboard"
         tools:layout="@layout/fragment_dashboard" />
 
     <fragment
         android:id="@+id/navigation_manage_product"
-        android:name="com.example.sistempemasarankerajinankulitdosen.ui.manage_product.ManageProductFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitdosen.ui.manage_product.ManageProductFragment"
         android:label="@string/title_manage_product"
         tools:layout="@layout/fragment_manage_product" />
 
     <fragment
         android:id="@+id/navigation_notifications"
-        android:name="com.example.sistempemasarankerajinankulitdosen.ui.notifications.NotificationsFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitdosen.ui.notifications.NotificationsFragment"
         android:label="@string/title_notifications"
         tools:layout="@layout/fragment_notifications" />
 
     <fragment
         android:id="@+id/navigation_profile"
-        android:name="com.example.sistempemasarankerajinankulitdosen.ui.profile.ProfileFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitdosen.ui.profile.ProfileFragment"
         android:label="@string/title_profile"
         tools:layout="@layout/fragment_profile" />
 </navigation>
