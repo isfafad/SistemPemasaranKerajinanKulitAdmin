@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.isfa.sistempemasarankerajinankulitdosen.databinding.FragmentNotificationsBinding
+import com.example.sistempemasarankerajinankulit.databinding.FragmentNotificationsBinding
 
 class NotificationsFragment : Fragment() {
 
@@ -15,7 +15,7 @@ class NotificationsFragment : Fragment() {
 
     // This property is only valid between onCreateView and
     // onDestroyView.
-    //Status Pesanan
+    // Pesanan Masuk
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -29,10 +29,6 @@ class NotificationsFragment : Fragment() {
         _binding = FragmentNotificationsBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
-        val textView: TextView = binding.textNotifications
-        notificationsViewModel.text.observe(viewLifecycleOwner) {
-            textView.text = it
-        }
         return root
     }
 

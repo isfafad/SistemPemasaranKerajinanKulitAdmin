@@ -7,14 +7,47 @@
     android:layout_height="match_parent"
     tools:context="com.isfa.sistempemasarankerajinankulitdosen.ui.GiveStatusActivity">
 
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appbar_give_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent" app:elevation="0dp" app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/profile_name_page"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginStart="45dp"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                    android:text="Status"
+                    android:textColor="@color/black"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+        </com.google.android.material.appbar.MaterialToolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
     <TextView
         android:id="@+id/tv_bukti_transfer_catatan"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="30dp"
+        app:layout_constraintTop_toBottomOf="@+id/appbar_give_status"
+        android:layout_marginTop="25dp"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:text="@string/beri_status_catatan"
