@@ -145,4 +145,5 @@
     <string name="tas_kulit_wanita">"Tas Kulit Wanita "</string>
     <string name="dua">2</string>
     <string name="edit_hint_detail">Detail Produk</string>
+    <string name="kirim">Kirim Pesan</string>
 </resources>
