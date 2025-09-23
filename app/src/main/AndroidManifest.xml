@@ -13,6 +13,9 @@
         android:theme="@style/Theme.SistemPemasaranKerajinanKulit"
         tools:targetApi="31">
         <activity
+            android:name="com.isfa.sistempemasarankerajinankulitdosen.ui.LivechatActivity"
+            android:exported="false" />
+        <activity
             android:name="com.isfa.sistempemasarankerajinankulitdosen.ui.ChatActivity"
             android:exported="false" />
         <activity
