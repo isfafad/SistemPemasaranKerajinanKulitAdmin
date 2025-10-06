@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulitdosen
+package com.isfa.sistempemasarankerajinankulitadmin
 
 import org.junit.Test
 

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_profil"
-    tools:context="com.isfa.sistempemasarankerajinankulitdosen.ui.profile.ProfileFragment">
+    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.profile.ProfileFragment">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/ll_profile_name_page"

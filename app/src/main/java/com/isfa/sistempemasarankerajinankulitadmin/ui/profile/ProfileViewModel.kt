@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulitdosen.ui.profile
+package com.isfa.sistempemasarankerajinankulitadmin.ui.profile
 
 import androidx.lifecycle.ViewModel
 

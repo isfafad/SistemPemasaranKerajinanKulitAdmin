@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulitdosen.ui.manage_product
+package com.isfa.sistempemasarankerajinankulitadmin.ui.manage_product
 
 import androidx.lifecycle.ViewModel
 

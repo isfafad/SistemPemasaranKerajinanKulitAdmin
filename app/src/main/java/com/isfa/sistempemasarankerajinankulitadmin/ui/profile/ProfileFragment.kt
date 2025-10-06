@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulitdosen.ui.profile
+package com.isfa.sistempemasarankerajinankulitadmin.ui.profile
 
 import androidx.fragment.app.viewModels
 import android.os.Bundle
@@ -6,12 +6,10 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.example.sistempemasarankerajinankulit.R
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
-import com.google.android.material.appbar.MaterialToolbar
 import com.example.sistempemasarankerajinankulit.databinding.FragmentProfileBinding
-import com.isfa.sistempemasarankerajinankulitdosen.ui.home.HomeViewModel
+import com.isfa.sistempemasarankerajinankulitadmin.ui.home.HomeViewModel
 
 class ProfileFragment : Fragment() {
 

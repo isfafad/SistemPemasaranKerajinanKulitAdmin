@@ -13,7 +13,7 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:context="com.isfa.sistempemasarankerajinankulitdosen.ui.AddProductActivity">
+        tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.AddProductActivity">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/appbar_edit_product"

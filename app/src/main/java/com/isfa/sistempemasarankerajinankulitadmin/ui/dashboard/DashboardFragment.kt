@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulitdosen.ui.dashboard
+package com.isfa.sistempemasarankerajinankulitadmin.ui.dashboard
 
 import android.os.Bundle
 import android.view.LayoutInflater

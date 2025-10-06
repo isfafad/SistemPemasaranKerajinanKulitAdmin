@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.isfa.sistempemasarankerajinankulitdosen.ui.ProofUploadActivity">
+    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.ProofUploadActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar_proof_upload"

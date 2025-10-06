@@ -13,10 +13,10 @@
         android:theme="@style/Theme.SistemPemasaranKerajinanKulit"
         tools:targetApi="31">
         <activity
-            android:name="com.isfa.sistempemasarankerajinankulitdosen.ui.LivechatActivity"
+            android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.LivechatActivity"
             android:exported="false" />
         <activity
-            android:name="com.isfa.sistempemasarankerajinankulitdosen.ui.ChatActivity"
+            android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.ChatActivity"
             android:exported="false" />
         <activity
             android:name=".ui.ReceiptActivity"
