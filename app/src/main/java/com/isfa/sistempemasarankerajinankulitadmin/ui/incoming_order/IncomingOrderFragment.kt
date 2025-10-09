@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulitadmin.ui.notifications
+package com.isfa.sistempemasarankerajinankulitadmin.ui.incoming_order
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,7 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.sistempemasarankerajinankulit.databinding.FragmentNotificationsBinding
 
-class NotificationsFragment : Fragment() {
+class IncomingOrderFragment : Fragment() {
 
     private var _binding: FragmentNotificationsBinding? = null
 
@@ -23,7 +23,7 @@ class NotificationsFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         val notificationsViewModel =
-            ViewModelProvider(this).get(NotificationsViewModel::class.java)
+            ViewModelProvider(this).get(IncomingOrderViewModel::class.java)
 
         _binding = FragmentNotificationsBinding.inflate(inflater, container, false)
         val root: View = binding.root

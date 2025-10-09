@@ -13,9 +13,9 @@
 
     <fragment
         android:id="@+id/navigation_dashboard"
-        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.dashboard.DashboardFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.order_history.OrderHistoryFragment"
         android:label="@string/title_dashboard"
-        tools:layout="@layout/fragment_dashboard" />
+        tools:layout="@layout/fragment_order_history" />
 
     <fragment
         android:id="@+id/navigation_manage_product"
@@ -25,9 +25,9 @@
 
     <fragment
         android:id="@+id/navigation_notifications"
-        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.notifications.NotificationsFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.incoming_order.IncomingOrderFragment"
         android:label="@string/title_notifications"
-        tools:layout="@layout/fragment_notifications" />
+        tools:layout="@layout/fragment_incoming_order" />
 
     <fragment
         android:id="@+id/navigation_profile"

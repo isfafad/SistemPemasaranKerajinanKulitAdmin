@@ -4,10 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.manage_product.ManageProductFragment">
+    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.incoming_order.IncomingOrderFragment">
 
     <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appbar_order_history"
+        android:id="@+id/appbar_incoming_order"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@android:color/transparent" app:elevation="0dp" app:layout_constraintTop_toTopOf="parent">
@@ -29,7 +29,7 @@
                     android:layout_marginTop="20dp"
                     android:layout_marginStart="45dp"
                     android:fontFamily="@font/plus_jakarta_sans_bold"
-                    android:text="Riwayat Pesanan"
+                    android:text="Pesanan Masuk"
                     android:textColor="@color/black"
                     android:textSize="18sp" />
 
@@ -45,29 +45,10 @@
         android:layout_marginStart="40dp"
         android:layout_marginTop="25dp"
         android:layout_marginEnd="40dp"
-        android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toTopOf="@+id/btn_kelola_produk_tambah"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/appbar_order_history" />
+        app:layout_constraintTop_toBottomOf="@+id/appbar_incoming_order"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 
-    <Button
-        android:id="@+id/btn_kelola_produk_tambah"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="40dp"
-        android:layout_marginBottom="50dp"
-        android:background="@drawable/border_btn"
-        android:fontFamily="@font/plus_jakarta_sans_bold"
-        android:text="Cetak Laporan"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="14sp"
-        app:backgroundTint="@color/hijau_primary"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:letterSpacing="0"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

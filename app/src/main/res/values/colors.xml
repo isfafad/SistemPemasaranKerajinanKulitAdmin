@@ -15,4 +15,6 @@
     <color name="putih_semu">#F1F1F1</color>
     <color name="hijau_setuju">#83D653</color>
     <color name="merah_gagal">#F59C9C</color>
+    <color name="putih_tulang">#F8F6F4</color>
+    <color name="grey">#2C2C2C</color>
 </resources>
