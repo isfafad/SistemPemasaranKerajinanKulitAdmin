@@ -53,6 +53,135 @@
         android:text="@string/bukti_transfer_catatan"
         />
 
+    <TableLayout
+        android:id="@+id/tab_keterangan_transfer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="55dp"
+        android:layout_marginEnd="40dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_bukti_transfer_catatan">
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:text="@string/id_pesanan" />
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:text=":"
+                android:fontFamily="@font/plus_jakarta_sans_medium"/>
+
+            <TextView
+                android:id="@+id/iv_content_bukti_id_pesanan"
+                android:textSize="14sp"
+                android:layout_weight="1"
+                android:textColor="@color/black"
+                tools:text="@string/riwayat_id_pesanan"
+                android:textStyle="bold"
+                android:fontFamily="@font/plus_jakarta_sans_medium" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:text="@string/tanggal" />
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:text=":" />
+
+            <TextView
+                android:id="@+id/iv_content_bukti_tanggal"
+                android:textSize="14sp"
+                android:layout_weight="1"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                tools:text="@string/riwayat_string_format_tanggal" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:text="@string/nama_user" />
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:text=":" />
+
+            <TextView
+                android:id="@+id/iv_content_bukti_namaUser"
+                android:textSize="14sp"
+                android:layout_weight="1"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                tools:text="@string/riwayat_nama_user" />
+        </TableRow>
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:text="@string/total_harga" />
+
+            <TextView
+                android:layout_marginEnd="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:text=":" />
+
+            <TextView
+                android:id="@+id/iv_content_bukti_totalHarga"
+                android:textSize="14sp"
+                android:layout_weight="1"
+                android:textColor="@color/black"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                tools:text="@string/bukti_string_format_total_harga" />
+        </TableRow>
+    </TableLayout>
+
     <ImageButton
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -60,10 +189,11 @@
         android:layout_marginEnd="40dp"
         android:layout_marginTop="25dp"
         android:src="@drawable/ex_proof_transfer"
-        app:layout_constraintTop_toBottomOf="@+id/tv_bukti_transfer_catatan"
+        app:layout_constraintTop_toBottomOf="@+id/tab_keterangan_transfer"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:background="@android:color/transparent"
+        android:contentDescription="@string/upload_proof"
         />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

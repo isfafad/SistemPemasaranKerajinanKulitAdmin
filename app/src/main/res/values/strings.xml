@@ -146,4 +146,6 @@
     <string name="dua">2</string>
     <string name="edit_hint_detail">Detail Produk</string>
     <string name="kirim">Kirim Pesan</string>
+    <string name="upload_proof">Upload Gambar Bukti Pembayaran</string>
+    <string name="bukti_string_format_total_harga">Rp %1$s</string>
 </resources>
