@@ -5,7 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.sistempemasarankerajinankulit.R
+import com.isfa.sistempemasarankerajinankulitadmin.R
 
 class GiveStatusActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

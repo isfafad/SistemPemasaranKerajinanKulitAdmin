@@ -96,10 +96,11 @@
             android:text="@string/edit_produk"
             android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textAllCaps="false"
-            android:background="@drawable/border_btn"
+            app:cornerRadius="15dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
             app:backgroundTint="@color/hijau_primary"
-            android:letterSpacing="0">
-        </Button>
+            android:letterSpacing="0"/>
 
         <Button
             android:id="@+id/btn_hapus_produk"
@@ -112,10 +113,11 @@
             android:text="@string/hapus_produk"
             android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textAllCaps="false"
-            android:background="@drawable/border_btn"
+            app:cornerRadius="15dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
             app:backgroundTint="@color/merah_bata"
-            android:letterSpacing="0">
-        </Button>
+            android:letterSpacing="0"/>
 
     </LinearLayout>
 

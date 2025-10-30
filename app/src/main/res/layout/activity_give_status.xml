@@ -169,10 +169,11 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
+
             <Button
                 android:id="@+id/btn_pesanan_gagal"
                 android:layout_width="0dp"
-                android:layout_height="41dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="20dp"
                 android:layout_marginTop="10dp"
@@ -181,17 +182,17 @@
                 android:text="@string/Gagal"
                 android:fontFamily="@font/plus_jakarta_sans_extrabold"
                 android:textAllCaps="false"
-                android:background="@drawable/border_btn_v2"
+                app:cornerRadius="15dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
                 app:backgroundTint="@color/merah_gagal"
-                android:gravity="center"
                 android:includeFontPadding="false"
-                android:letterSpacing="0">
-            </Button>
+                android:letterSpacing="0"/>
 
             <Button
                 android:id="@+id/btn_pesanan_diterima"
                 android:layout_width="0dp"
-                android:layout_height="41dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginTop="10dp"
                 android:textColor="@color/black"
@@ -199,12 +200,13 @@
                 android:text="@string/diterima"
                 android:fontFamily="@font/plus_jakarta_sans_extrabold"
                 android:textAllCaps="false"
-                android:background="@drawable/border_btn_v2"
+                app:cornerRadius="15dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
                 app:backgroundTint="@color/hijau_setuju"
-                android:gravity="center"
                 android:includeFontPadding="false"
-                android:letterSpacing="0">
-            </Button>
+                android:letterSpacing="0"/>
+
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 

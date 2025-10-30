@@ -6,11 +6,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.example.sistempemasarankerajinankulit.databinding.FragmentNotificationsBinding
+import com.isfa.sistempemasarankerajinankulitadmin.databinding.FragmentIncomingOrderBinding
 
 class IncomingOrderFragment : Fragment() {
 
-    private var _binding: FragmentNotificationsBinding? = null
+    private var _binding: FragmentIncomingOrderBinding? = null
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -25,7 +25,7 @@ class IncomingOrderFragment : Fragment() {
         val notificationsViewModel =
             ViewModelProvider(this).get(IncomingOrderViewModel::class.java)
 
-        _binding = FragmentNotificationsBinding.inflate(inflater, container, false)
+        _binding = FragmentIncomingOrderBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
         return root

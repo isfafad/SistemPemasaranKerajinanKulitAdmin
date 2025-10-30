@@ -8,7 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
-import com.example.sistempemasarankerajinankulit.databinding.FragmentProfileBinding
+import com.isfa.sistempemasarankerajinankulitadmin.databinding.FragmentProfileBinding
 import com.isfa.sistempemasarankerajinankulitadmin.ui.home.HomeViewModel
 
 class ProfileFragment : Fragment() {
