@@ -7,9 +7,9 @@
         android:title="@string/title_home" />
 
     <item
-        android:id="@+id/navigation_dashboard"
+        android:id="@+id/navigation_history"
         android:icon="@drawable/buttom_nav_history"
-        android:title="@string/title_dashboard" />
+        android:title="@string/title_history" />
 
     <item
         android:id="@+id/navigation_manage_product"
@@ -17,13 +17,13 @@
         android:title="@string/title_manage_product" />
 
     <item
-        android:id="@+id/navigation_notifications"
-        android:icon="@drawable/buttom_nav_order_status"
-        android:title="@string/title_notifications" />
+        android:id="@+id/navigation_incoming_order"
+        android:icon="@drawable/buttom_nav_receipt_long"
+        android:title="@string/title_incoming_order" />
 
     <item
         android:id="@+id/navigation_profile"
-        android:icon="@drawable/buttom_nav_profile"
+        android:icon="@drawable/buttom_nav_person"
         android:title="@string/title_profile" />
 
 </menu>

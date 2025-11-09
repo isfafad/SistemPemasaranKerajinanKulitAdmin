@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.GiveStatusActivity">
+    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.givestatus.GiveStatusActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar_give_status"

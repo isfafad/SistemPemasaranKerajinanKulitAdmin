@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SistemPemasaranKerajinanKulitDosen</string>
+    <string name="app_name">SistemPemasaranKerajinanKulitAdmin</string>
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
@@ -55,7 +55,7 @@
     <string name="company_no_hp">+62816-906-169</string>
     <string name="company_alamat">Jl. Wiguna Selatan Indah V No.1, Surabaya</string>
     <string name="company_buka">Senin - Jum’at 09:00 - 17:00</string>
-    <string name="title_manage_product">Kelola Produk</string>
+    <string name="title_manage_product">Kelola</string>
     <string name="title_profile">Profil</string>
     <string name="kelola_produk_tambah_produk">Tambah Produk Baru</string>
     <!-- Strings used for fragments for navigation -->
@@ -148,4 +148,34 @@
     <string name="kirim">Kirim Pesan</string>
     <string name="upload_proof">Upload Gambar Bukti Pembayaran</string>
     <string name="bukti_string_format_total_harga">Rp %1$s</string>
+    <string name="title_incoming_order">Pesanan</string>
+    <string name="title_history">History</string>
+    <string name="explore_produk">Kelola Produk</string>
+
+
+    <!-- Category Recycler View -->
+    <string-array name="data_category_name">
+        <item>Sabuk</item>
+        <item>Dompet</item>
+        <item>Bahan</item>
+        <item>Case</item>
+        <item>Jaket</item>
+        <item>Topi</item>
+        <item>Sandal</item>
+        <item>Sepatu</item>
+        <item>Strap</item>
+        <item>Tas</item>
+    </string-array>
+    <string-array name="data_photo">
+        <item>@drawable/category_sabuk</item>
+        <item>@drawable/category_dompet</item>
+        <item>@drawable/category_bahan</item>
+        <item>@drawable/category_case</item>
+        <item>@drawable/category_jaket</item>
+        <item>@drawable/category_topi</item>
+        <item>@drawable/category_sandal</item>
+        <item>@drawable/category_sepatu</item>
+        <item>@drawable/category_strap</item>
+        <item>@drawable/category_tas</item>
+    </string-array>
 </resources>

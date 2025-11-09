@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -14,31 +19,31 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
-            android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.LivechatActivity"
+            android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.livechat.LivechatActivity"
             android:exported="false" />
         <activity
-            android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.ChatActivity"
+            android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.ReceiptActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.LoginActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.GiveStatusActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.ProofUploadActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.EditProductActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.AddProductActivity"
+            android:name=".ui.receipt.ReceiptActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.givestatus.GiveStatusActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.proofupload.ProofUploadActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.editproduct.EditProductActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.addproduct.AddProductActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.login.LoginActivity"
             android:exported="true"
             android:label="@string/app_name">
             <intent-filter>

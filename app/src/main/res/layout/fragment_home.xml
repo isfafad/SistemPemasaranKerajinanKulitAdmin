@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/container"
@@ -9,149 +9,148 @@
     app:layout_constraintTop_toTopOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
-    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.home.HomeFragment"
-        >
-    <!--    android:paddingTop="?attr/actionBarSize"-->
+    tools:context="com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.home.HomeFragment">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintTop_toTopOf="parent"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/iv_company"
+            android:layout_width="55dp"
+            android:layout_height="55dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="25dp"
+            android:src="@drawable/logo_psa"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageView
-                android:id="@+id/iv_company"
-                android:layout_width="55dp"
-                android:layout_height="55dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginStart="25dp"
-                android:src="@drawable/logo_psa"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:id="@+id/tv_company"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="35dp"
+            android:layout_marginStart="10dp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:text="@string/company_name"
+            app:layout_constraintStart_toEndOf="@+id/iv_company"
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
-                android:id="@+id/tv_company"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="35dp"
-                android:layout_marginStart="10dp"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:text="@string/company_name"
-                app:layout_constraintStart_toEndOf="@+id/iv_company"
-                app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:id="@+id/tv_company_temukan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textAlignment="center"
+            android:fontFamily="@font/baskervville_medium"
+            android:text="@string/company_o_temukan"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/iv_company"/>
 
-            <TextView
-                android:id="@+id/tv_company_temukan"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:textColor="@color/black"
-                android:textSize="20sp"
-                android:textAlignment="center"
-                android:fontFamily="@font/baskervville_medium"
-                android:text="@string/company_o_temukan"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/iv_company"/>
+        <ImageView
+            android:id="@+id/iv_produk_dompet"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="40dp"
+            android:layout_marginStart="40dp"
+            android:src="@drawable/produk_dompet_all"
+            android:adjustViewBounds="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_company_temukan" />
 
-            <ImageView
-                android:id="@+id/iv_produk_dompet"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="40dp"
-                android:layout_marginStart="40dp"
-                android:src="@drawable/produk_dompet_all"
-                android:adjustViewBounds="true"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_company_temukan" />
+        <Button
+            android:id="@+id/btn_manage_produk"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
+            android:text="@string/explore_produk"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/iv_produk_dompet"
+            app:cornerRadius="15dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:backgroundTint="@color/hijau_primary"
+            android:letterSpacing="0">
+        </Button>
 
-            <Button
-                android:id="@+id/btn_manage_produk"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:layout_marginStart="40dp"
-                android:layout_marginEnd="40dp"
-                android:text="@string/kelola_produk"
-                android:fontFamily="@font/plus_jakarta_sans_bold"
-                android:textAllCaps="false"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/iv_produk_dompet"
-                app:cornerRadius="15dp"
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                app:backgroundTint="@color/hijau_primary"
-                android:letterSpacing="0">
-            </Button>
+        <TextView
+            android:id="@+id/tv_company_keterangan_1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
+            android:textAlignment="gravity"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:text="@string/company_keterangan_1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_manage_produk"/>
 
-            <TextView
-                android:id="@+id/tv_company_keterangan_1"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:textColor="@color/black"
-                android:textSize="12sp"
-                android:layout_marginStart="40dp"
-                android:layout_marginEnd="40dp"
-                android:textAlignment="gravity"
-                android:fontFamily="@font/plus_jakarta_sans_regular"
-                android:text="@string/company_keterangan_1"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btn_manage_produk"/>
+        <TextView
+            android:id="@+id/tv_company_subjud_tentangkami"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="19dp"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
+            android:textAlignment="gravity"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:text="@string/company_subjud_tentangkami"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_company_keterangan_1"/>
 
-            <TextView
-                android:id="@+id/tv_company_subjud_tentangkami"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="19dp"
-                android:textColor="@color/black"
-                android:textSize="18sp"
-                android:layout_marginStart="40dp"
-                android:layout_marginEnd="40dp"
-                android:textAlignment="gravity"
-                android:fontFamily="@font/plus_jakarta_sans_bold"
-                android:text="@string/company_subjud_tentangkami"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tv_company_keterangan_1"/>
+        <include
+            android:id="@+id/user_profile_section"
+            layout="@layout/fragment_home_2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@id/tv_company_subjud_tentangkami"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-            <include
-                android:id="@+id/user_profile_section"
-                layout="@layout/fragment_home_2"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                app:layout_constraintTop_toBottomOf="@id/tv_company_subjud_tentangkami"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+        <include
+            android:id="@+id/user_profile_section2"
+            layout="@layout/fragment_home_3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@id/user_profile_section"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-            <include
-                android:id="@+id/user_profile_section2"
-                layout="@layout/fragment_home_3"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                app:layout_constraintTop_toBottomOf="@id/user_profile_section"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+        <include
+            android:id="@+id/user_profile_section3"
+            layout="@layout/fragment_home_4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@id/user_profile_section2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-            <include
-                android:id="@+id/user_profile_section3"
-                layout="@layout/fragment_home_4"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                app:layout_constraintTop_toBottomOf="@id/user_profile_section2"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

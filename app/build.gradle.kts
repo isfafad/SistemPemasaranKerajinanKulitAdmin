@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    id ("kotlin-parcelize")
 }
 
 android {
@@ -28,11 +29,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "BASE_URL", "\"http://151.240.0.145/\"")
+            buildConfigField("String", "BASE_URL", "\"http://151.240.0.145:8080/\"")
         }
 
         getByName("debug") {
-            buildConfigField("String", "BASE_URL", "\"http://151.240.0.145/\"")
+            buildConfigField("String", "BASE_URL", "\"http://151.240.0.145:8080/\"")
         }
     }
     compileOptions {
@@ -66,6 +67,11 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel:2.3.1")
     implementation("androidx.lifecycle:lifecycle-livedata:2.3.1")
     implementation("androidx.activity:activity-ktx:1.3.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
+    implementation("androidx.activity:activity-ktx:1.3.0")
+    implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
+    implementation("io.coil-kt:coil:2.5.0")
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.activity)
     testImplementation(libs.junit)

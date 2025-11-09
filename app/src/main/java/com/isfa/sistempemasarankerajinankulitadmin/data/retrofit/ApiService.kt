@@ -12,10 +12,10 @@ import retrofit2.http.Part
 interface ApiService {
     @FormUrlEncoded
     @POST("admin/login")
-    fun AdminLogin(
+    suspend fun login(
         @Field("email") email: String,
         @Field("password") password: String
-    ): Call<LoginResponse>
+    ): LoginResponse
 
 
 }

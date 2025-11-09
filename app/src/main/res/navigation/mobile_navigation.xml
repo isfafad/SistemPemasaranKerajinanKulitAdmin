@@ -7,31 +7,31 @@
 
     <fragment
         android:id="@+id/navigation_home"
-        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.home.HomeFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.home.HomeFragment"
         android:label="@string/title_home"
         tools:layout="@layout/fragment_home" />
 
     <fragment
-        android:id="@+id/navigation_dashboard"
-        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.order_history.OrderHistoryFragment"
-        android:label="@string/title_dashboard"
+        android:id="@+id/navigation_history"
+        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.order_history.OrderHistoryFragment"
+        android:label="@string/title_history"
         tools:layout="@layout/fragment_order_history" />
 
     <fragment
         android:id="@+id/navigation_manage_product"
-        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.manage_product.ManageProductFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product.ManageProductFragment"
         android:label="@string/title_manage_product"
         tools:layout="@layout/fragment_manage_product" />
 
     <fragment
-        android:id="@+id/navigation_notifications"
-        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.incoming_order.IncomingOrderFragment"
-        android:label="@string/title_notifications"
+        android:id="@+id/navigation_incoming_order"
+        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.incoming_order.IncomingOrderFragment"
+        android:label="@string/title_incoming_order"
         tools:layout="@layout/fragment_incoming_order" />
 
     <fragment
         android:id="@+id/navigation_profile"
-        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.profile.ProfileFragment"
+        android:name="com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.profile.ProfileFragment"
         android:label="@string/title_profile"
         tools:layout="@layout/fragment_profile" />
 </navigation>

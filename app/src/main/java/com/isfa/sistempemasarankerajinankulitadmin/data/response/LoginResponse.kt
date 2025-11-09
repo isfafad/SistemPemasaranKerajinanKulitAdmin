@@ -5,13 +5,13 @@ import com.google.gson.annotations.SerializedName
 data class LoginResponse(
 
 	@field:SerializedName("meta")
-	val meta: Meta? = null,
+	val meta: MetaLogin? = null,
 
 	@field:SerializedName("results")
-	val results: Results? = null
+	val results: ResultsLogin? = null
 )
 
-data class Meta(
+data class MetaLogin(
 
 	@field:SerializedName("success")
 	val success: Boolean? = null,
@@ -20,7 +20,7 @@ data class Meta(
 	val message: String? = null
 )
 
-data class Results(
+data class ResultsLogin(
 
 	@field:SerializedName("email")
 	val email: String? = null,

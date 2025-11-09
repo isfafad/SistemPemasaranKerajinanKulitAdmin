@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.manage_product.ManageProductFragment">
+    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product.ManageProductFragment">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar_manage_product"
