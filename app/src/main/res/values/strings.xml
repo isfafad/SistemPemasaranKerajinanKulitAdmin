@@ -129,7 +129,7 @@
     <string name="Gagal">Gagal</string>
     <string name="id_pesanan">Id Pesanan</string>
     <string name="kelola_produk_item_nama">Sabuk - Kulit Piton Coklat</string>
-    <string name="kelola_produk_item_harga">Rp. 150.000</string>
+    <string name="kelola_produk_item_harga">Rp. %1$s</string>
     <string name="struk_pembatas">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</string>
     <string name="struk_tanggal">2025-03-16</string>
     <string name="struk_waktu">09:54:30</string>
@@ -151,6 +151,12 @@
     <string name="title_incoming_order">Pesanan</string>
     <string name="title_history">History</string>
     <string name="explore_produk">Kelola Produk</string>
+    <string name="ganti_password">Ganti Password</string>
+    <string name="form">Isi form dibawah :</string>
+    <string name="old_pass">Password Lama</string>
+    <string name="new_pass">Password Baru</string>
+    <string name="confirm_pass">Konfirmasi Password Baru</string>
+    <string name="add_product">Tambah Produk</string>
 
 
     <!-- Category Recycler View -->

@@ -3,6 +3,8 @@ package com.isfa.sistempemasarankerajinankulitadmin.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepository
+import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product.ManageProductViewModel
+import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.profile.ProfileViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.login.LoginViewModel
 
 class ViewModelFactory(private val repository: DataRepository) :
@@ -13,6 +15,12 @@ class ViewModelFactory(private val repository: DataRepository) :
         when {
             modelClass.isAssignableFrom(LoginViewModel::class.java) -> {
                 LoginViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(ProfileViewModel::class.java) -> {
+                ProfileViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(ManageProductViewModel::class.java) -> {
+                ManageProductViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

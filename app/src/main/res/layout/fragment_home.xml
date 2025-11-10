@@ -9,7 +9,7 @@
     app:layout_constraintTop_toTopOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
-    tools:context="com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.home.HomeFragment">
+    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.home.HomeFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"

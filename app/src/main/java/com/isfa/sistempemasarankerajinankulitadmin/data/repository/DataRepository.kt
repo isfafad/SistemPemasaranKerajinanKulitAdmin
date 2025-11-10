@@ -1,5 +1,7 @@
 package com.isfa.sistempemasarankerajinankulitadmin.data.repository
 
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.ChangePasswordResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiService
 import okhttp3.MultipartBody
@@ -18,11 +20,12 @@ class DataRepository private constructor(private val apiService: ApiService) {
     suspend fun login(email : String, password : String ) : LoginResponse {
         return apiService.login(email, password)
     }
+
+    suspend fun changePassword(token: String, oldPassword: String, newPassword: String, confirmPassword: String) : ChangePasswordResponse {
+        return apiService.changePassword(token, oldPassword, newPassword, confirmPassword)
+    }
+
+    suspend fun getAllProduct(token : String) : GetAllProductResponse {
+        return apiService.getAllProdut(token)
+    }
 }
-//    suspend fun getAllProduct(token : String) : CatalogResponse {
-//        return apiService.getAllProduct(token)
-//    }
-//
-//    suspend fun getAllOrder(token: String) : GetAllOrderResponse {
-//        return apiService.getAllOrder(token)
-//    }

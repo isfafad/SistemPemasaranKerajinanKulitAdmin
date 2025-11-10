@@ -1,31 +1,105 @@
 package com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product
 
-import androidx.fragment.app.viewModels
+import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.isfa.sistempemasarankerajinankulitadmin.R
+import android.widget.Toast
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepository
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.ResultsItemGetAllProduct
+import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
+import com.isfa.sistempemasarankerajinankulitadmin.databinding.FragmentManageProductBinding
+import com.isfa.sistempemasarankerajinankulitadmin.ui.ViewModelFactory
 
 class ManageProductFragment : Fragment() {
 
-    companion object {
-        fun newInstance() = ManageProductFragment()
-    }
-
-    private val viewModel: ManageProductViewModel by viewModels()
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        // TODO: Use the ViewModel
-    }
+    private var _binding: FragmentManageProductBinding? = null
+    private val binding get() = _binding!!
+    private lateinit var manageProductViewModel: ManageProductViewModel
+    private lateinit var recyclerView: RecyclerView
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        return inflater.inflate(R.layout.fragment_manage_product, container, false)
+
+        _binding = FragmentManageProductBinding.inflate(inflater, container, false)
+        val root: View = binding.root
+
+        return root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val apiService = ApiConfig.getApiService()
+        val repository = DataRepository.getInstance(apiService)
+        val factory = ViewModelFactory(repository)
+        manageProductViewModel = ViewModelProvider(this, factory).get(ManageProductViewModel::class.java)
+
+        recyclerView = binding.rvKelolaProduk
+        recyclerView.layoutManager = LinearLayoutManager(requireActivity())
+
+        getAllProduct()
+        observeViewModel()
+    }
+
+
+    private fun getAllProduct(){
+        val sharedPrefToken = requireActivity().getSharedPreferences("TokenAdminPref", Context.MODE_PRIVATE)
+        val token = sharedPrefToken.getString("token", null)
+        if (token != null){
+            manageProductViewModel.getAllProduct("Bearer $token")
+        } else {
+            Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun observeViewModel() {
+        // Get Cart
+        manageProductViewModel.loading.observe(viewLifecycleOwner) { isLoading ->
+            showLoading(isLoading)
+        }
+
+        manageProductViewModel.data.observe(viewLifecycleOwner) { resultsItem ->
+            if (resultsItem != null) {
+                showRecyclerList(resultsItem)
+            }
+
+            manageProductViewModel.message.observe(viewLifecycleOwner) { message ->
+                Toast.makeText(requireActivity(), message, Toast.LENGTH_SHORT).show()
+            }
+
+            manageProductViewModel.error.observe(viewLifecycleOwner) { errorMsg ->
+                Log.e("ManageProdutFragment", "Error: $errorMsg")
+            }
+        }
+    }
+
+    private fun showRecyclerList(results: List<ResultsItemGetAllProduct?>) {
+        val adapter = ListProductAdapter()
+        adapter.submitList(results)
+        binding.rvKelolaProduk.adapter = adapter
+    }
+
+    private fun showLoading(isLoading: Boolean) {
+        if (isLoading) {
+            binding.progressBar.visibility = View.VISIBLE
+        } else {
+            binding.progressBar.visibility = View.GONE
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

@@ -74,7 +74,7 @@ class LoginActivity : AppCompatActivity() {
 
     private fun sharedPrefToken(response: ResultsLogin?){
 
-        val sharedPreferences = getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
+        val sharedPreferences = getSharedPreferences("TokenAdminPref", Context.MODE_PRIVATE)
         val editor = sharedPreferences.edit()
         editor.putString("token", response?.token)
         editor.apply()
