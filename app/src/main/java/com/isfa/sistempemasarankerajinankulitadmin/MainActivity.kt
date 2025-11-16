@@ -45,21 +45,17 @@ class MainActivity : AppCompatActivity() {
 //        handleIntent(intent)
     }
 
-//    private fun handleIntent(intent: Intent?) {
-//        val targetFragment = intent?.getStringExtra(EXTRA_TARGET_FRAGMENT)
-//
-//        if (targetFragment == FRAGMENT_KERANJANG) {
-//            binding.navView.selectedItemId = R.id.navigation_cart
-//            intent.removeExtra(EXTRA_TARGET_FRAGMENT)
-//        }else if (targetFragment == FRAGMENT_ORDER_STATUS) {
-//            binding.navView.selectedItemId = R.id.navigation_order_status
-//            intent.removeExtra(EXTRA_TARGET_FRAGMENT)
-//        }
-//    }
+    private fun handleIntent(intent: Intent?) {
+        val targetFragment = intent?.getStringExtra(EXTRA_TARGET_FRAGMENT)
+
+        if (targetFragment == FRAGMENT_KELOLA_PRODUK) {
+            binding.navView.selectedItemId = R.id.navigation_manage_product
+            intent.removeExtra(EXTRA_TARGET_FRAGMENT)
+        }
+    }
 
     companion object {
         const val EXTRA_TARGET_FRAGMENT = "EXTRA_TARGET_FRAGMENT"
-        const val FRAGMENT_KERANJANG = "FRAGMENT_KERANJANG"
-        const val FRAGMENT_ORDER_STATUS = "FRAGMENT_ORDER_STATUS"
+        const val FRAGMENT_KELOLA_PRODUK = "FRAGMENT_KELOLA_PRODUK"
     }
 }

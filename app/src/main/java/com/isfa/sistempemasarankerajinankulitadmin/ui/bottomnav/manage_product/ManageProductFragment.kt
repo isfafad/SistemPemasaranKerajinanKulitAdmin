@@ -1,6 +1,7 @@
 package com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -17,6 +18,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.ResultsItemGetA
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
 import com.isfa.sistempemasarankerajinankulitadmin.databinding.FragmentManageProductBinding
 import com.isfa.sistempemasarankerajinankulitadmin.ui.ViewModelFactory
+import com.isfa.sistempemasarankerajinankulitadmin.ui.addproduct.AddProductActivity
 
 class ManageProductFragment : Fragment() {
 
@@ -24,6 +26,7 @@ class ManageProductFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var manageProductViewModel: ManageProductViewModel
     private lateinit var recyclerView: RecyclerView
+    private var idProduct : Int? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -50,6 +53,11 @@ class ManageProductFragment : Fragment() {
 
         getAllProduct()
         observeViewModel()
+
+        binding.btnKelolaProdukTambah.setOnClickListener{
+            val intent = Intent(requireActivity(), AddProductActivity::class.java)
+            startActivity(intent)
+        }
     }
 
 

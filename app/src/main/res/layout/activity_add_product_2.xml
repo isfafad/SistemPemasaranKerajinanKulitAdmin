@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merge xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_product_2"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     tools:parentTag="androidx.constraintlayout.widget.ConstraintLayout">
 
-    <ImageView
-        android:id="@+id/iv_add_foto_produk"
+    <ImageButton
+        android:id="@+id/ib_add_foto_produk"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginTop="20dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:maxHeight="800dp"
+        android:src="@drawable/default_foto"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tv_add_gambar"
-        android:src="@drawable/default_foto"
+        android:background="@android:color/transparent"
         />
 
     <TextView
@@ -31,7 +38,7 @@
         android:text="@string/edit_stok"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/iv_add_foto_produk"/>
+        app:layout_constraintTop_toBottomOf="@id/ib_add_foto_produk"/>
 
     <LinearLayout
         android:id="@+id/ll_add_stok"
@@ -93,4 +100,4 @@
         app:backgroundTint="@color/hijau_primary"
         android:letterSpacing="0"/>
 
-</merge>
+</androidx.constraintlayout.widget.ConstraintLayout>

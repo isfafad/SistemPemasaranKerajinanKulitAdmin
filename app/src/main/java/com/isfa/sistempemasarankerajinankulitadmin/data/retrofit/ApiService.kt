@@ -1,7 +1,9 @@
 package com.isfa.sistempemasarankerajinankulitadmin.data.retrofit
 
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.AddProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ChangePasswordResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import okhttp3.MultipartBody
 import retrofit2.Call
@@ -34,5 +36,24 @@ interface ApiService {
     suspend fun getAllProdut(
         @Header("Authorization") token: String,
     ) : GetAllProductResponse
+
+    @GET("admin/category/product")
+    suspend fun getCategoryProduct(
+        @Header("Authorization") token: String,
+    ) : GetCategoryProductResponse
+
+    @Multipart
+    @POST("admin/addproduct")
+    suspend fun addProduct(
+        @Header("Authorization") token: String,
+        @Part("nama") nama: String,
+        @Part("deskripsi") deskripsi: String,
+        @Part("stok") stok: Int,
+        @Part("berat_gram") berat_gram: Int,
+        @Part gambar: MultipartBody.Part,
+        @Part("harga") harga: Int,
+        @Part("kategori_id") kategori_id: Int,
+    ) : AddProductResponse
+
 
 }

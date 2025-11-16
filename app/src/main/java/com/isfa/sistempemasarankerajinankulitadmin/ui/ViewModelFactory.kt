@@ -3,6 +3,7 @@ package com.isfa.sistempemasarankerajinankulitadmin.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepository
+import com.isfa.sistempemasarankerajinankulitadmin.ui.addproduct.AddProductViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product.ManageProductViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.profile.ProfileViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.login.LoginViewModel
@@ -21,6 +22,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(ManageProductViewModel::class.java) -> {
                 ManageProductViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(AddProductViewModel::class.java) -> {
+                AddProductViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }
