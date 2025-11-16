@@ -6,6 +6,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepositor
 import com.isfa.sistempemasarankerajinankulitadmin.ui.addproduct.AddProductViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product.ManageProductViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.profile.ProfileViewModel
+import com.isfa.sistempemasarankerajinankulitadmin.ui.editproduct.EditProductViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.login.LoginViewModel
 
 class ViewModelFactory(private val repository: DataRepository) :
@@ -25,6 +26,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(AddProductViewModel::class.java) -> {
                 AddProductViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(EditProductViewModel::class.java) -> {
+                EditProductViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

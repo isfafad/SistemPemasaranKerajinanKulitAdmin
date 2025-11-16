@@ -55,7 +55,6 @@ class LoginActivity : AppCompatActivity() {
         }
 
         loginViewModel.message.observe(this) { message ->
-            // Tampilkan pesan (misal: "Login berhasil" atau "Email tidak ditemukan")
             Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
         }
 

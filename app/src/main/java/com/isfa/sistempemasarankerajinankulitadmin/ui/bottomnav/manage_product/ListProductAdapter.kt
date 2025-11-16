@@ -1,5 +1,6 @@
 package com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -10,6 +11,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.R
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ResultsItemGetAllProduct
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig.Companion.BASE_URL
 import com.isfa.sistempemasarankerajinankulitadmin.databinding.ItemKelolaProdukBinding
+import com.isfa.sistempemasarankerajinankulitadmin.ui.editproduct.EditProductActivity
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -41,9 +43,13 @@ class ListProductAdapter : ListAdapter<ResultsItemGetAllProduct, ListProductAdap
             )
             binding.ivKelolaProdukHarga.text = formattedPrice
 
-//            binding.btnHapusKeranjang.setOnClickListener{
-//
-//            }
+            val idProduct = item.id
+
+            itemView.setOnClickListener {
+                val intent = Intent(itemView.context, EditProductActivity::class.java)
+                intent.putExtra(EditProductActivity.EXTRAIDPRODUCT, idProduct)
+                itemView.context.startActivity(intent)
+            }
         }
     }
 

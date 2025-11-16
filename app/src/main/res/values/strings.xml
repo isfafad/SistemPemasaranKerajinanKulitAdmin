@@ -113,7 +113,7 @@
     <string name="edit_hint_kategori_produk">Pilih Kategori Produk</string>
     <string name="edit_detail_produk">Detail Produk : </string>
     <string name="edit_gambar">"Gambar : "</string>
-    <string name="edit_stok">"Stok : "</string>
+    <string name="edit_stok">"Tambah atau Kurangi Stok : "</string>
     <string name="tambahkan_produk">Tambahkan  Produk</string>
     <string name="edit_isi_nama_produk">Dompet Pria - Kulit Buaya</string>
     <string name="edit_isi_harga">200.0000</string>

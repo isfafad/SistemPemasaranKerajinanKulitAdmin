@@ -26,7 +26,6 @@ class ManageProductFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var manageProductViewModel: ManageProductViewModel
     private lateinit var recyclerView: RecyclerView
-    private var idProduct : Int? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,

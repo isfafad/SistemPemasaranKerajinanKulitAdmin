@@ -2,11 +2,15 @@ package com.isfa.sistempemasarankerajinankulitadmin.data.repository
 
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.AddProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ChangePasswordResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.UpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiService
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 
 class DataRepository private constructor(private val apiService: ApiService) {
     companion object {
@@ -35,7 +39,19 @@ class DataRepository private constructor(private val apiService: ApiService) {
         return apiService.getCategoryProduct(token)
     }
 
-    suspend fun addProduct(token: String , nama: String, deskripsi: String, stok: Int, beratGram : Int, gambar : MultipartBody.Part, harga : Int, kategoriId : Int): AddProductResponse {
+    suspend fun addProduct(token: String, nama: RequestBody, deskripsi: RequestBody, stok: RequestBody, beratGram: RequestBody, gambar: MultipartBody.Part, harga: RequestBody, kategoriId: RequestBody): AddProductResponse {
         return apiService.addProduct(token, nama, deskripsi, stok, beratGram, gambar, harga, kategoriId)
+    }
+
+    suspend fun getUpdateProduct(token: String, idProduct: Int) : GetUpdateProductResponse {
+        return apiService.getUpdateProduct(token, idProduct)
+    }
+
+    suspend fun updateProduct(token: String, idProduct: Int, nama: RequestBody, deskripsi: RequestBody, stok: RequestBody, beratGram: RequestBody, gambar: MultipartBody.Part?, harga: RequestBody, kategoriId: RequestBody): UpdateProductResponse {
+        return apiService.updateProduct(token, idProduct, nama, deskripsi, stok, beratGram, gambar, harga, kategoriId)
+    }
+
+    suspend fun deleteProduct(token: String, idProduct: Int) : DeleteProductResponse {
+        return apiService.deleteProduct(token, idProduct)
     }
 }

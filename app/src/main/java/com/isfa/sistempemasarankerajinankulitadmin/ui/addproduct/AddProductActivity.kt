@@ -28,6 +28,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.ui.ViewModelFactory
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
@@ -232,6 +233,13 @@ class AddProductActivity : AppCompatActivity() {
             return
         }
 
+        val namaBody = nama.toRequestBody("text/plain".toMediaType())
+        val deskripsiBody = detail.toRequestBody("text/plain".toMediaType())
+        val stokBody = quantity.toString().toRequestBody("text/plain".toMediaType())
+        val beratBody = berat.toString().toRequestBody("text/plain".toMediaType())
+        val hargaBody = harga.toString().toRequestBody("text/plain".toMediaType())
+        val kategoriBody = idCategory.toString().toRequestBody("text/plain".toMediaType())
+
         val sharedPrefToken = getSharedPreferences("TokenAdminPref", Context.MODE_PRIVATE)
         val token = sharedPrefToken.getString("token", null)
 
@@ -254,13 +262,13 @@ class AddProductActivity : AppCompatActivity() {
         // Panggil ViewModel untuk add product
         addProductViewModel.addProduct(
             "Bearer $token",
-            nama,
-            detail,
-            quantity,
-            berat,
+            namaBody,
+            deskripsiBody,
+            stokBody,
+            beratBody,
             multipartBody,
-            harga,
-            idCategory!!
+            hargaBody,
+            kategoriBody
         )
     }
 

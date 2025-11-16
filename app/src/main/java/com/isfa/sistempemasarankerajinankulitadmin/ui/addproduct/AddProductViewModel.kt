@@ -9,6 +9,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepositor
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ResultsItemGetCategory
 import kotlinx.coroutines.launch
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 
 class AddProductViewModel (private val repository: DataRepository): ViewModel() {
 
@@ -48,7 +49,16 @@ class AddProductViewModel (private val repository: DataRepository): ViewModel() 
         }
     }
 
-    fun addProduct(token: String, nama: String, deskripsi: String, stok: Int, beratGram : Int, gambar : MultipartBody.Part, harga : Int, kategoriId : Int){
+    fun addProduct(
+        token: String,
+        nama: RequestBody,
+        deskripsi: RequestBody,
+        stok: RequestBody,
+        beratGram: RequestBody,
+        gambar: MultipartBody.Part,
+        harga: RequestBody,
+        kategoriId: RequestBody
+    ){
         viewModelScope.launch {
             _loading.value = true
             try {

@@ -1,272 +1,294 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/container"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintEnd_toEndOf="parent">
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/main"
+    android:layout_height="match_parent">
+
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.addproduct.AddProductActivity">
+        android:layout_height="match_parent">
 
-        <com.google.android.material.appbar.AppBarLayout
-            android:id="@+id/appbar_edit_product"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/main"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@android:color/transparent" app:elevation="0dp" app:layout_constraintTop_toTopOf="parent">
+            tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.addproduct.AddProductActivity">
 
-            <com.google.android.material.appbar.MaterialToolbar
-                android:id="@+id/toolbar"
+            <com.google.android.material.appbar.AppBarLayout
+                android:id="@+id/appbar_edit_product"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize">
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <TextView
-                        android:id="@+id/profile_name_page"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="start|center_vertical"
-                        android:layout_marginTop="20dp"
-                        android:layout_marginStart="45dp"
-                        android:fontFamily="@font/plus_jakarta_sans_bold"
-                        android:text="Edit Produk"
-                        android:textColor="@color/black"
-                        android:textSize="18sp" />
-
-                </RelativeLayout>
-
-            </com.google.android.material.appbar.MaterialToolbar>
-
-        </com.google.android.material.appbar.AppBarLayout>
-
-        <TextView
-            android:id="@+id/tv_edit_ubahuntukmengedit"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textColor="@color/black"
-            android:textSize="15sp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:textAlignment="gravity"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:text="@string/edit_ubahuntukmengedit"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/appbar_edit_product"/>
-
-        <TextView
-            android:id="@+id/tv_edit_nama_produk"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textColor="@color/black"
-            android:textSize="15sp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:textAlignment="gravity"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:text="@string/edit_namaproduk"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_edit_ubahuntukmengedit"/>
-
-        <EditText
-            android:id="@+id/et_nama"
-            android:layout_width="0dp"
-            android:layout_height="43dp"
-            android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:background="@drawable/border_edit"
-            android:textSize="15sp"
-            android:inputType="text"
-            android:fontFamily="@font/plus_jakarta_sans_medium"
-            app:layout_constraintTop_toBottomOf="@+id/tv_edit_nama_produk"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            tools:text="@string/edit_isi_nama_produk"/>
-
-        <TextView
-            android:id="@+id/tv_edit_harga"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textColor="@color/black"
-            android:textSize="15sp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:textAlignment="gravity"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:text="@string/edit_harga"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_nama"/>
-
-        <LinearLayout
-            android:id="@+id/ll_edit_harga"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginStart="40dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginEnd="40dp"
-            app:layout_constraintTop_toBottomOf="@+id/tv_edit_harga"
-            app:layout_constraintStart_toStartOf="parent">
-            <TextView
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:textSize="15sp"
+                android:background="@android:color/transparent" app:elevation="0dp" app:layout_constraintTop_toTopOf="parent">
+
+                <com.google.android.material.appbar.MaterialToolbar
+                    android:id="@+id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="?attr/actionBarSize">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <TextView
+                            android:id="@+id/profile_name_page"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start|center_vertical"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginStart="45dp"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:text="Edit Produk"
+                            android:textColor="@color/black"
+                            android:textSize="18sp" />
+
+                    </RelativeLayout>
+
+                </com.google.android.material.appbar.MaterialToolbar>
+
+            </com.google.android.material.appbar.AppBarLayout>
+
+            <TextView
+                android:id="@+id/tv_edit_ubahuntukmengedit"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
                 android:textColor="@color/black"
+                android:textSize="15sp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:textAlignment="gravity"
                 android:fontFamily="@font/plus_jakarta_sans_bold"
-                android:text="@string/Rp"
-                />
+                android:text="@string/edit_ubahuntukmengedit"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/appbar_edit_product"/>
+
+            <TextView
+                android:id="@+id/tv_edit_nama_produk"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:textAlignment="gravity"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/edit_namaproduk"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_edit_ubahuntukmengedit"/>
+
             <EditText
-                android:id="@+id/et_harga"
+                android:id="@+id/et_nama"
+                android:layout_width="0dp"
+                android:layout_height="43dp"
+                android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:background="@drawable/border_edit"
+                android:textSize="15sp"
+                android:inputType="text"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                app:layout_constraintTop_toBottomOf="@+id/tv_edit_nama_produk"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="@string/edit_isi_nama_produk"/>
+
+            <TextView
+                android:id="@+id/tv_edit_harga"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:textAlignment="gravity"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/edit_harga"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/et_nama"/>
+
+            <LinearLayout
+                android:id="@+id/ll_edit_harga"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="40dp"
+                app:layout_constraintTop_toBottomOf="@+id/tv_edit_harga"
+                app:layout_constraintStart_toStartOf="parent">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:textSize="15sp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                    android:text="@string/Rp"
+                    />
+                <EditText
+                    android:id="@+id/et_harga"
+                    android:layout_width="match_parent"
+                    android:layout_height="43dp"
+                    android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
+                    android:background="@drawable/border_edit"
+                    android:inputType="number"
+                    android:textSize="15sp"
+                    android:fontFamily="@font/plus_jakarta_sans_medium"
+                    tools:text="@string/edit_isi_harga"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_edit_berat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:textAlignment="gravity"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/edit_beratproduk"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ll_edit_harga"/>
+
+            <EditText
+                android:id="@+id/et_berat"
+                android:layout_width="0dp"
+                android:layout_height="43dp"
+                android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:background="@drawable/border_edit"
+                android:textSize="14sp"
+                android:inputType="number"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                app:layout_constraintTop_toBottomOf="@+id/tv_edit_berat"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="@string/edit_isi_berat_produk"/>
+
+            <TextView
+                android:id="@+id/tv_edit_kategori"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:textAlignment="gravity"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/edit_kategori"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/et_berat"/>
+
+            <Spinner
+                android:id="@+id/spinner_kategori"
                 android:layout_width="match_parent"
                 android:layout_height="43dp"
                 android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
-                android:background="@drawable/border_edit"
-                android:inputType="text"
+                android:layout_marginTop="10dp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
                 android:textSize="15sp"
                 android:fontFamily="@font/plus_jakarta_sans_medium"
-                tools:text="@string/edit_isi_harga"/>
-        </LinearLayout>
+                android:background="@drawable/spinner_background_with_arrow"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_edit_kategori" />
 
-        <TextView
-            android:id="@+id/tv_edit_berat"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textColor="@color/black"
-            android:textSize="15sp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:textAlignment="gravity"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:text="@string/edit_beratproduk"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ll_edit_harga"/>
+            <TextView
+                android:id="@+id/tv_edit_detail_kategori"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:textAlignment="gravity"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/edit_detail_produk"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/spinner_kategori"/>
 
-        <EditText
-            android:id="@+id/et_berat"
-            android:layout_width="0dp"
-            android:layout_height="43dp"
-            android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:background="@drawable/border_edit"
-            android:textSize="14sp"
-            android:inputType="text"
-            android:fontFamily="@font/plus_jakarta_sans_medium"
-            app:layout_constraintTop_toBottomOf="@+id/tv_edit_berat"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            tools:text="@string/edit_isi_berat_produk"/>
+            <EditText
+                android:id="@+id/et_detail_produk"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minLines="6"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:padding="16dp"
+                android:background="@drawable/border_edit"
+                android:textSize="12sp"
+                android:inputType="textMultiLine"
+                android:gravity="top|start"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                app:layout_constraintTop_toBottomOf="@+id/tv_edit_detail_kategori"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="@string/edit_isi_detail_produk"
+                />
 
-        <TextView
-            android:id="@+id/tv_edit_kategori"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textColor="@color/black"
-            android:textSize="15sp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:textAlignment="gravity"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:text="@string/edit_kategori"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_berat"/>
+            <TextView
+                android:id="@+id/tv_edit_gambar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:layout_marginStart="40dp"
+                android:layout_marginEnd="40dp"
+                android:textAlignment="gravity"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/edit_gambar"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/et_detail_produk"/>
 
-        <Spinner
-            android:id="@+id/spinner_kategori"
+            <include
+                android:id="@+id/edit_product_section_2"
+                layout="@layout/activity_edit_product_2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/tv_edit_gambar"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <FrameLayout
+            android:id="@+id/loadingOverlay"
             android:layout_width="match_parent"
-            android:layout_height="43dp"
-            android:paddingStart="20dp"  android:paddingEnd="7dp"     android:paddingTop="6dp"     android:paddingBottom="7dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:textSize="15sp"
-            android:fontFamily="@font/plus_jakarta_sans_medium"
-            android:background="@drawable/spinner_background_with_arrow"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tv_edit_kategori" />
+            android:layout_height="match_parent"
+            android:background="#CCFFFFFF"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            android:elevation="10dp">
 
-        <TextView
-            android:id="@+id/tv_edit_detail_kategori"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textColor="@color/black"
-            android:textSize="15sp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:textAlignment="gravity"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:text="@string/edit_detail_produk"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/spinner_kategori"/>
+            <ProgressBar
+                android:id="@+id/progressBar"
+                style="?android:attr/progressBarStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/hijau_primary"/>
 
-        <EditText
-            android:id="@+id/et_detail_produk"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:minLines="6"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:padding="16dp"
-            android:background="@drawable/border_edit"
-            android:textSize="12sp"
-            android:inputType="textMultiLine"
-            android:gravity="top|start"
-            android:fontFamily="@font/plus_jakarta_sans_medium"
-            app:layout_constraintTop_toBottomOf="@+id/tv_edit_detail_kategori"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            tools:text="@string/edit_isi_detail_produk"
-            />
-
-        <TextView
-            android:id="@+id/tv_edit_gambar"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textColor="@color/black"
-            android:textSize="15sp"
-            android:layout_marginStart="40dp"
-            android:layout_marginEnd="40dp"
-            android:textAlignment="gravity"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:text="@string/edit_gambar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_detail_produk"/>
-
-        <include
-            android:id="@+id/edit_product_section_2"
-            layout="@layout/activity_edit_product_2"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/tv_edit_gambar"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+        </FrameLayout>
+    </FrameLayout>
+</androidx.core.widget.NestedScrollView>
