@@ -5,8 +5,10 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.ChangePasswordR
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.UpdateProductResponse
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -86,4 +88,18 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Path("id_product") id_product: Int,
     ) : DeleteProductResponse
+
+    @GET("admin/chat/history/{id_order}")
+    suspend fun getChatMessages(
+        @Header("Authorization") token: String,
+        @Path("id_order") orderId: Int
+    ): GetChatResponse
+
+    @FormUrlEncoded
+    @POST("admin/send/message/{id_order}")
+    suspend fun sendChatMessage(
+        @Header("Authorization") token: String,
+        @Path("id_order") orderId: Int,
+        @Field("message") message : String,
+    ): SendChatResponse
 }

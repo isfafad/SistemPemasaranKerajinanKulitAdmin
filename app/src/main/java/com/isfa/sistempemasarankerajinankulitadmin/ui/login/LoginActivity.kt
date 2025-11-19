@@ -78,6 +78,10 @@ class LoginActivity : AppCompatActivity() {
         editor.putString("token", response?.token)
         editor.apply()
 
+        val sharedPrefUser = getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
+        sharedPrefUser.edit().putInt("user_id", response?.id ?: 0).apply()
+        editor.apply()
+
         val isTokenSaved = sharedPreferences.contains("token")
 
         if (isTokenSaved) {

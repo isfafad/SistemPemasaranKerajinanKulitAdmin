@@ -26,5 +26,8 @@ data class ResultsLogin(
 	val email: String? = null,
 
 	@field:SerializedName("token")
-	val token: String? = null
+	val token: String? = null,
+
+	@field:SerializedName("id")
+	val id: Int? = null
 )

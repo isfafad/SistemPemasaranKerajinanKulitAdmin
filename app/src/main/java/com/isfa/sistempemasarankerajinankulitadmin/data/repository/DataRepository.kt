@@ -5,8 +5,10 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.ChangePasswordR
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.UpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiService
 import okhttp3.MultipartBody
@@ -53,5 +55,13 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun deleteProduct(token: String, idProduct: Int) : DeleteProductResponse {
         return apiService.deleteProduct(token, idProduct)
+    }
+
+    suspend fun getChat(token: String, orderId: Int) : GetChatResponse {
+        return apiService.getChatMessages(token, orderId)
+    }
+
+    suspend fun sendChatMessage(token: String, orderId: Int, message: String) : SendChatResponse {
+        return apiService.sendChatMessage(token, orderId, message)
     }
 }
