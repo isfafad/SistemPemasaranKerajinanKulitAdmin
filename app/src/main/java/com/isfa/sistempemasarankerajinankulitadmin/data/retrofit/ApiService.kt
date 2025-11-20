@@ -6,6 +6,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductRe
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
@@ -102,4 +103,10 @@ interface ApiService {
         @Path("id_order") orderId: Int,
         @Field("message") message : String,
     ): SendChatResponse
+
+    @GET("admin/getincoming/order")
+    suspend fun getIncomingOrders(
+        @Header("Authorization") token: String
+    ): GetIncomingAllOrderResponse
+
 }

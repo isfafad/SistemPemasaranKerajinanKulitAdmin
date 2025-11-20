@@ -158,6 +158,23 @@
     <string name="confirm_pass">Konfirmasi Password Baru</string>
     <string name="add_product">Tambah Produk</string>
 
+    <string name="status_id_pesanan">637293</string>
+    <string name="status_string_format_tanggal">17/02/2025</string>
+    <string name="status_no_telp_user">089514404304</string>
+    <string name="status_nama_user">Andi</string>
+    <string name="status_metode_pembayaran">COD</string>
+    <string name="status_pesanan_ongkir">Rp. %1$s</string>
+    <string name="pesanan_string_format_harga">Rp. %1$s</string>
+    <string name="status_pesanan_isi_alamat"> Pesanan dilakukan COD</string>
+    <string name="status_pesanan_string_format_total_harga">Rp. %1$s</string>
+    <string name="menunggu_pertemuan_janji">Menunggu Pertemuan Janji</string>
+    <string name="tindakan">Tindakan</string>
+    <string name="tindakan_yang_dilakukan">Tindakan yang dilakukan</string>
+    <string name="resi_paket">Resi Paket</string>
+    <string name="chat">Chat</string>
+    <string name="id_order_default">Id637212%1$s</string>
+    <string name="empty_order">Belum ada pesanan</string>
+
 
     <!-- Category Recycler View -->
     <string-array name="data_category_name">

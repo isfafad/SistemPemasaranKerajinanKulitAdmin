@@ -18,4 +18,8 @@
     <color name="merah_gagal">#F59C9C</color>
     <color name="putih_tulang">#F8F6F4</color>
     <color name="grey">#2C2C2C</color>
+    <color name="oranye_resi">#FFC107</color>
+    <color name="biru_chat">#37D3EF</color>
+    <color name="kuning_bukti_tf">#E2E05A</color>
+    <color name="hijau_border">#7CC0A4</color>
 </resources>

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulitadmin.ui.addproduct.AddProductViewModel
+import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.incoming_order.IncomingOrderViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product.ManageProductViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.profile.ProfileViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatViewModel
@@ -33,6 +34,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(ChatViewModel::class.java) -> {
                 ChatViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(IncomingOrderViewModel::class.java) -> {
+                IncomingOrderViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

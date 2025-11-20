@@ -45,6 +45,6 @@ class ManageProductViewModel (private val repository: DataRepository): ViewModel
     }
 
     companion object {
-        private const val TAG = "OrderStatusViewModel"
+        private const val TAG = "ManageProductViewModel"
     }
 }

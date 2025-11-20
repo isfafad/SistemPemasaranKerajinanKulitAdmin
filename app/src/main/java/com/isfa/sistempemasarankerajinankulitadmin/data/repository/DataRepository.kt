@@ -6,6 +6,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductRe
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
@@ -63,5 +64,9 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun sendChatMessage(token: String, orderId: Int, message: String) : SendChatResponse {
         return apiService.sendChatMessage(token, orderId, message)
+    }
+
+    suspend fun getAllOrders(token: String) : GetIncomingAllOrderResponse {
+        return apiService.getIncomingOrders(token)
     }
 }
