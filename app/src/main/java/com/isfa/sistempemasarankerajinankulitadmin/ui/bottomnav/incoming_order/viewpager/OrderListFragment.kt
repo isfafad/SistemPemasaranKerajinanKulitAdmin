@@ -18,6 +18,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.databinding.FragmentOrderList
 import com.isfa.sistempemasarankerajinankulitadmin.ui.ViewModelFactory
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.incoming_order.IncomingOrderViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatActivity
+import com.isfa.sistempemasarankerajinankulitadmin.ui.proofupload.ProofUploadActivity
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus.ListIncomingOrderAdapter
 
 
@@ -95,9 +96,9 @@ class OrderListFragment : Fragment() {
     }
 
     private fun navigateToBuktiTransfer(item: ResultsItemIncomingAllOrder) {
-//        val intent = Intent(requireActivity(), ProofUploadActivity::class.java)
-//        intent.putExtra(ProofUploadActivity.EXTRAIDORDER, item.id)
-//        startActivity(intent)
+        val intent = Intent(requireActivity(), ProofUploadActivity::class.java)
+        intent.putExtra(ProofUploadActivity.EXTRAIDORDER, item.id)
+        startActivity(intent)
     }
 
     private fun navigateToBeriStatus(item: ResultsItemIncomingAllOrder) {

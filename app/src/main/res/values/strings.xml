@@ -174,6 +174,9 @@
     <string name="chat">Chat</string>
     <string name="id_order_default">Id637212%1$s</string>
     <string name="empty_order">Belum ada pesanan</string>
+    <string name="proof_apakah">Apakah Pembayaran Valid?</string>
+    <string name="palsu">Palsu</string>
+    <string name="valid">Valid</string>
 
 
     <!-- Category Recycler View -->

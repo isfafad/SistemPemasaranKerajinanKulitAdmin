@@ -51,11 +51,15 @@ class MainActivity : AppCompatActivity() {
         if (targetFragment == FRAGMENT_KELOLA_PRODUK) {
             binding.navView.selectedItemId = R.id.navigation_manage_product
             intent.removeExtra(EXTRA_TARGET_FRAGMENT)
+        } else if (targetFragment == FRAGMENT_PESANAN_MASUK){
+            binding.navView.selectedItemId = R.id.navigation_incoming_order
+            intent.removeExtra(EXTRA_TARGET_FRAGMENT)
         }
     }
 
     companion object {
         const val EXTRA_TARGET_FRAGMENT = "EXTRA_TARGET_FRAGMENT"
         const val FRAGMENT_KELOLA_PRODUK = "FRAGMENT_KELOLA_PRODUK"
+        const val FRAGMENT_PESANAN_MASUK = "FRAGMENT_PESANAN_MASUK"
     }
 }

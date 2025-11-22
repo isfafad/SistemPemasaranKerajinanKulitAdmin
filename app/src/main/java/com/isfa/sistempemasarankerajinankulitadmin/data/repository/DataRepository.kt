@@ -2,11 +2,13 @@ package com.isfa.sistempemasarankerajinankulitadmin.data.repository
 
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.AddProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ChangePasswordResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.ConfirmPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
@@ -68,5 +70,13 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun getAllOrders(token: String) : GetIncomingAllOrderResponse {
         return apiService.getIncomingOrders(token)
+    }
+
+    suspend fun getProofOfPayment(token: String, orderId: Int) : GetProofOfPaymentResponse {
+        return apiService.getProofOfPayment(token, orderId)
+    }
+
+    suspend fun confirmPayment(token: String, orderId: Int, status: String) : ConfirmPaymentResponse {
+        return apiService.confirmPayment(token, orderId, status)
     }
 }

@@ -2,11 +2,13 @@ package com.isfa.sistempemasarankerajinankulitadmin.data.retrofit
 
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.AddProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ChangePasswordResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.ConfirmPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
@@ -109,4 +111,17 @@ interface ApiService {
         @Header("Authorization") token: String
     ): GetIncomingAllOrderResponse
 
+    @GET("admin/getincoming/order/getproof/{id_order}")
+    suspend fun getProofOfPayment(
+        @Header("Authorization") token: String,
+        @Path("id_order") orderId: Int,
+    ): GetProofOfPaymentResponse
+
+    @FormUrlEncoded
+    @POST("admin/getincoming/order/confirmpayment/{id_order}")
+    suspend fun confirmPayment(
+        @Header("Authorization") token: String,
+        @Path("id_order") orderId: Int,
+        @Field("status") status: String
+    ): ConfirmPaymentResponse
 }

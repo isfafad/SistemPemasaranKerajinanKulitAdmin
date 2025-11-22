@@ -2,7 +2,6 @@ package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Button
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -119,6 +118,7 @@ private fun actionTaken(status : String?) : String {
         "Menunggu Pembayaran" -> "Silakan tunggu user untuk mengupload bukti pembayaran via transfer"
         "Menunggu Verifikasi Admin" -> "Mohon verifikasi pembayaran yang tela dilakukan user"
         "Sedang Dikemas" -> "Silakan kemas pesanan untuk diantarkan ke jasa kirim yang telah dipilih user. Jika sudah, silakan upload resi pengiriman dari jasa kirim"
+        "Pembayaran Gagal" -> "Pembayaran User ini Gagal"
         "Pengiriman" -> "Pastikan resi pengiriman sudah di upload dengan baik, serta cek resi secara berkala apakah sudah terkirim dengan baik ke user"
         "Gagal" -> "Pesanan User ini Gagal"
         "Diterima" -> "Pesanan User ini Diterima"
