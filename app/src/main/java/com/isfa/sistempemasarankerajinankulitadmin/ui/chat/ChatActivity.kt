@@ -3,14 +3,14 @@ package com.isfa.sistempemasarankerajinankulitadmin.ui.chat
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
-import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.Gson
 import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepository
-import com.isfa.sistempemasarankerajinankulitadmin.data.response.MessagesItemGetChat
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.PusherChatData
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.Sender
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
 import com.isfa.sistempemasarankerajinankulitadmin.databinding.ActivityChatBinding
 import com.isfa.sistempemasarankerajinankulitadmin.ui.ViewModelFactory
@@ -32,11 +32,12 @@ class ChatActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityChatBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        supportActionBar?.hide()
 
-        // Setup toolbar
-        setSupportActionBar(binding.toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowTitleEnabled(false)
+        // Setup back button
+        binding.toolbar.setNavigationOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
 
         // Ambil token dari SharedPreferences
         val sharedPrefToken = getSharedPreferences("TokenAdminPref", Context.MODE_PRIVATE)
@@ -47,7 +48,12 @@ class ChatActivity : AppCompatActivity() {
         currentUserId = sharedPrefUser.getInt("user_id", 0)
 
         // Ambil order ID dari intent
-        orderId = intent.getIntExtra("ORDER_ID", 0)
+        orderId = intent.getIntExtra(EXTRAIDORDER, 0)
+
+        Log.d(TAG, "======================")
+        Log.d(TAG, "Current User ID: $currentUserId")
+        Log.d(TAG, "Order ID: $orderId")
+        Log.d(TAG, "======================")
 
         if (token == null) {
             showToast("Token tidak ditemukan")
@@ -75,7 +81,7 @@ class ChatActivity : AppCompatActivity() {
         val apiService = ApiConfig.getApiService()
         val repository = DataRepository.getInstance(apiService)
         val factory = ViewModelFactory(repository)
-        chatViewModel = ViewModelProvider(this, factory).get(ChatViewModel::class.java)
+        chatViewModel = ViewModelProvider(this, factory)[ChatViewModel::class.java]
     }
 
     private fun setupRecyclerView() {
@@ -107,11 +113,21 @@ class ChatActivity : AppCompatActivity() {
             }
         }
 
+        chatViewModel.receiverData.observe(this){
+            setData(it)
+        }
+
         chatViewModel.sendMessageSuccess.observe(this) { status ->
             status?.let {
-                if (it == "success" || it.contains("berhasil", ignoreCase = true)) {
+                if (it == "message sent" || it.contains("success", ignoreCase = true)) {
                     binding.etMessage.text?.clear()
-                    // Pesan akan muncul otomatis dari Pusher
+
+                    // TAMBAHKAN: Reload chat messages setelah berhasil kirim
+                    if (token != null) {
+                        chatViewModel.loadChatMessages("Bearer $token", orderId)
+                    }
+
+                    Log.d(TAG, "Message sent successfully, reloading chat...")
                 } else {
                     showToast("Gagal mengirim pesan: $it")
                 }
@@ -120,37 +136,44 @@ class ChatActivity : AppCompatActivity() {
         }
     }
 
+    private fun setData(sender: Sender?){
+        binding.tvReceiverName.text = sender?.fullName ?: "Unknown Receiver"
+    }
+
     private fun setupPusher() {
         val options = PusherOptions()
-        options.setCluster("ap1") // Sesuaikan dengan cluster kamu
+        options.setCluster("ap1")
 
-        pusher = Pusher("YOUR_PUSHER_KEY", options) // Ganti dengan Pusher Key kamu
+        pusher = Pusher("5c6634e7321440ff7208", options)
 
-        // Subscribe ke channel untuk order ini
-        val channel = pusher.subscribe("chat-order-$orderId")
+        // Subscribe ke channel user sendiri untuk terima pesan dari admin
+        val channel = pusher.subscribe("chat_channel_$currentUserId")
 
-        // Listen untuk event pesan baru
-        channel.bind("new-message") { event ->
+        // Listen event new_message
+        channel.bind("new_message") { event ->
             runOnUiThread {
                 try {
                     val gson = Gson()
-                    val message = gson.fromJson(event.data, MessagesItemGetChat::class.java)
+                    val pusherData = gson.fromJson(event.data, PusherChatData::class.java)
 
-                    // Tambahkan pesan ke ViewModel
-                    chatViewModel.addNewMessage(message)
+                    // Validasi apakah pesan untuk order ini
+                    if (pusherData.orderId == orderId) {
+                        // Reload chat messages untuk dapat data lengkap
+                        if (token != null) {
+                            chatViewModel.loadChatMessages("Bearer $token", orderId)
+                        }
 
-                    // Scroll ke bawah
-                    binding.rvChatLog.scrollToPosition(chatAdapter.itemCount - 1)
-
-                    Log.d(TAG, "Pesan baru dari Pusher: ${message.content}")
+                        Log.d(TAG, "Pesan baru dari Pusher: ${pusherData.message}")
+                    }
                 } catch (e: Exception) {
                     Log.e(TAG, "Error parsing pusher message: ${e.message}")
                 }
             }
         }
 
-        // Connect tanpa parameter (lebih simple)
         pusher.connect()
+
+        Log.d(TAG, "Pusher connected to channel: chat_channel_$currentUserId")
     }
 
     private fun setupSendButton() {
@@ -167,26 +190,18 @@ class ChatActivity : AppCompatActivity() {
                 showToast("Pesan tidak boleh kosong")
             }
         }
-
-        // Optional: Kirim pesan dengan tombol Enter
-        binding.etMessage.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEND) {
-                binding.btnSend.performClick()
-                true
-            } else {
-                false
-            }
-        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        pusher.disconnect()
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        onBackPressedDispatcher.onBackPressed()
-        return true
+        try {
+            if (::pusher.isInitialized) {
+                pusher.disconnect()
+                Log.d(TAG, "Pusher disconnected")
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error disconnecting Pusher: ${e.message}")
+        }
     }
 
     private fun showToast(message: String) {
@@ -195,5 +210,6 @@ class ChatActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "ChatActivity"
+        const val EXTRAIDORDER = "extra_id_order"
     }
 }

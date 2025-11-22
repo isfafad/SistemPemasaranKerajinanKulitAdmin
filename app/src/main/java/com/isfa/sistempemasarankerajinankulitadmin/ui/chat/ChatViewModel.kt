@@ -7,12 +7,16 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.MessagesItemGetChat
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.Sender
 import kotlinx.coroutines.launch
 
 class ChatViewModel(private val repository: DataRepository) : ViewModel() {
 
     private val _chatMessages = MutableLiveData<List<MessagesItemGetChat?>>()
     val chatMessages: LiveData<List<MessagesItemGetChat?>> = _chatMessages
+
+    private val _receiverData = MutableLiveData<Sender?>()
+    val receiverData: LiveData<Sender?> = _receiverData
 
     private val _loading = MutableLiveData<Boolean>()
     val loading: LiveData<Boolean> = _loading
@@ -29,6 +33,18 @@ class ChatViewModel(private val repository: DataRepository) : ViewModel() {
             _error.value = null
             try {
                 val response = repository.getChat(token, orderId)
+
+                Log.d(TAG, "=== Chat Messages Response ===")
+                response.messages?.forEach { msg ->
+                    Log.d(TAG, "Message ID: ${msg?.id}")
+                    Log.d(TAG, "Content: ${msg?.content}")
+                    Log.d(TAG, "Sender ID: ${msg?.sender?.id}, Name: ${msg?.sender?.fullName}")
+                    Log.d(TAG, "Receiver ID: ${msg?.receiver?.id}, Name: ${msg?.receiver?.fullName}")
+                    Log.d(TAG, "---")
+                }
+                Log.d(TAG, "==============================")
+
+                _receiverData.value = response.messages?.firstOrNull()?.sender
                 _chatMessages.value = response.messages ?: emptyList()
                 Log.d(TAG, "CekResponseSukses: $response")
             } catch (e: Exception) {

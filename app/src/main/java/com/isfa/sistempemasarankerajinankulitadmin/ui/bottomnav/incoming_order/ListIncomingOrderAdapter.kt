@@ -16,7 +16,8 @@ import com.isfa.sistempemasarankerajinankulitadmin.databinding.ItemPesananMasukB
 class ListIncomingOrderAdapter(
     private val onResiClick: (ResultsItemIncomingAllOrder) -> Unit,
     private val onChatClick: (ResultsItemIncomingAllOrder) -> Unit,
-    private val onBuktiTransferClick: (ResultsItemIncomingAllOrder) -> Unit
+    private val onBuktiTransferClick: (ResultsItemIncomingAllOrder) -> Unit,
+    private val onBeriStatusClick: (ResultsItemIncomingAllOrder) -> Unit
 ) : ListAdapter<ResultsItemIncomingAllOrder, ListIncomingOrderAdapter.MyViewHolder>(DIFF_CALLBACK){
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
@@ -38,6 +39,10 @@ class ListIncomingOrderAdapter(
 
         holder.btnBuktiTransfer.setOnClickListener {
             onBuktiTransferClick(user)
+        }
+
+        holder.btnBeriStatus.setOnClickListener {
+            onBeriStatusClick(user)
         }
     }
 
@@ -84,9 +89,10 @@ class ListIncomingOrderAdapter(
             }
         }
 
-        val btnResi: Button = binding.btnResi
-        val btnChat: Button = binding.btnChat
-        val btnBuktiTransfer: Button = binding.btnBuktiTransfer
+        val btnResi = binding.btnResi
+        val btnChat = binding.btnChat
+        val btnBuktiTransfer = binding.btnBuktiTransfer
+        val btnBeriStatus = binding.btnBeriStatus
     }
 
     companion object {

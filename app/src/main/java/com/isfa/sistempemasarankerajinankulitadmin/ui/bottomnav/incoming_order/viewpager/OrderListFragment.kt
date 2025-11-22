@@ -17,6 +17,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
 import com.isfa.sistempemasarankerajinankulitadmin.databinding.FragmentOrderListBinding
 import com.isfa.sistempemasarankerajinankulitadmin.ui.ViewModelFactory
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.incoming_order.IncomingOrderViewModel
+import com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatActivity
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus.ListIncomingOrderAdapter
 
 
@@ -76,6 +77,9 @@ class OrderListFragment : Fragment() {
             },
             onBuktiTransferClick = { item ->
                 navigateToBuktiTransfer(item)
+            },
+            onBeriStatusClick = { item ->
+                navigateToBeriStatus(item)
             }
         )
     }
@@ -85,15 +89,19 @@ class OrderListFragment : Fragment() {
     }
 
     private fun navigateToChat(item: ResultsItemIncomingAllOrder) {
-//        val intent = Intent(requireActivity(), ChatActivity::class.java)
-//        intent.putExtra(ChatActivity.EXTRAIDORDER, item.id)
-//        startActivity(intent)
+        val intent = Intent(requireActivity(), ChatActivity::class.java)
+        intent.putExtra(ChatActivity.EXTRAIDORDER, item.id)
+        startActivity(intent)
     }
 
     private fun navigateToBuktiTransfer(item: ResultsItemIncomingAllOrder) {
 //        val intent = Intent(requireActivity(), ProofUploadActivity::class.java)
 //        intent.putExtra(ProofUploadActivity.EXTRAIDORDER, item.id)
 //        startActivity(intent)
+    }
+
+    private fun navigateToBeriStatus(item: ResultsItemIncomingAllOrder) {
+
     }
 
     private fun getAllOrderStatus() {

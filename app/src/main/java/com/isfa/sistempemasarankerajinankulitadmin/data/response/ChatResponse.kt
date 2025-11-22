@@ -66,3 +66,17 @@ data class Receiver(
 	@field:SerializedName("username")
 	val username: String? = null
 )
+
+data class PusherChatData(
+	@field:SerializedName("message")
+	val message: String? = null,
+
+	@field:SerializedName("from")
+	val from: Int? = null,
+
+	@field:SerializedName("order_id")
+	val orderId: Int? = null,
+
+	@field:SerializedName("sent_at")
+	val sentAt: String? = null
+)
