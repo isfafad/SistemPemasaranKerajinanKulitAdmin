@@ -19,6 +19,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.ui.ViewModelFactory
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.incoming_order.IncomingOrderViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatActivity
 import com.isfa.sistempemasarankerajinankulitadmin.ui.proofupload.ProofUploadActivity
+import com.isfa.sistempemasarankerajinankulitadmin.ui.receipt_shipping.ReceiptShippingActivity
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus.ListIncomingOrderAdapter
 
 
@@ -86,7 +87,9 @@ class OrderListFragment : Fragment() {
     }
 
     private fun navigateToResi(item: ResultsItemIncomingAllOrder) {
-        Toast.makeText(requireContext(), "Resi untuk Order ID: ${item.id}", Toast.LENGTH_SHORT).show()
+        val intent = Intent(requireActivity(), ReceiptShippingActivity::class.java)
+        intent.putExtra(ReceiptShippingActivity.EXTRAIDORDER, item.id)
+        startActivity(intent)
     }
 
     private fun navigateToChat(item: ResultsItemIncomingAllOrder) {

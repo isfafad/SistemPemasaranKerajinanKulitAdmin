@@ -9,10 +9,12 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProd
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.UpdateProductResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.UploadReceiptShippingResponse
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.http.DELETE
@@ -124,4 +126,19 @@ interface ApiService {
         @Path("id_order") orderId: Int,
         @Field("status") status: String
     ): ConfirmPaymentResponse
+
+    @GET("admin/getincoming/order/getreceiptshipping/{id_order}")
+    suspend fun getReceiptShipping(
+        @Header("Authorization") token: String,
+        @Path("id_order") orderId: Int
+    ): GetReceiptShippingResponse
+
+    @Multipart
+    @POST("admin/getincoming/order/uploadreceiptshipping/{id_order}")
+    suspend fun uploadReceiptShipping(
+        @Header("Authorization") token: String,
+        @Path("id_order") idOrder: Int,
+        @Part("no_resi") noResi: RequestBody,
+        @Part foto_resi: MultipartBody.Part
+    ): UploadReceiptShippingResponse
 }

@@ -119,7 +119,7 @@ private fun actionTaken(status : String?) : String {
         "Menunggu Verifikasi Admin" -> "Mohon verifikasi pembayaran yang tela dilakukan user"
         "Sedang Dikemas" -> "Silakan kemas pesanan untuk diantarkan ke jasa kirim yang telah dipilih user. Jika sudah, silakan upload resi pengiriman dari jasa kirim"
         "Pembayaran Gagal" -> "Pembayaran User ini Gagal"
-        "Pengiriman" -> "Pastikan resi pengiriman sudah di upload dengan baik, serta cek resi secara berkala apakah sudah terkirim dengan baik ke user"
+        "Pengiriman" -> "Pastikan resi pengiriman sudah di upload dengan baik, serta cek resi secara berkala apakah sudah terkirim dengan baik ke user. Ketika sudah terkirim, silakan beri status pesanan yang telah diterima"
         "Gagal" -> "Pesanan User ini Gagal"
         "Diterima" -> "Pesanan User ini Diterima"
         else -> throw IllegalArgumentException("Status Tidak Diketahui")

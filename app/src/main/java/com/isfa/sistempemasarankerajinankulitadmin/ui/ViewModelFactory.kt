@@ -11,6 +11,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.editproduct.EditProductViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.login.LoginViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.proofupload.ProofUploadViewModel
+import com.isfa.sistempemasarankerajinankulitadmin.ui.receipt_shipping.ReceiptShippingViewModel
 
 class ViewModelFactory(private val repository: DataRepository) :
     ViewModelProvider.Factory {
@@ -41,6 +42,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(ProofUploadViewModel::class.java) -> {
                 ProofUploadViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(ReceiptShippingViewModel::class.java) -> {
+                ReceiptShippingViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

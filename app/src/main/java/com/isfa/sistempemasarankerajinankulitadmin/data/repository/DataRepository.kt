@@ -9,10 +9,12 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProd
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.UpdateProductResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.UploadReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiService
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -78,5 +80,13 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun confirmPayment(token: String, orderId: Int, status: String) : ConfirmPaymentResponse {
         return apiService.confirmPayment(token, orderId, status)
+    }
+
+    suspend fun getReceiptShipping(token: String, orderId: Int) : GetReceiptShippingResponse {
+        return apiService.getReceiptShipping(token, orderId)
+    }
+
+    suspend fun uploadReceiptShipping(token: String, orderId: Int, noResi : RequestBody, foto_resi: MultipartBody.Part) : UploadReceiptShippingResponse {
+        return apiService.uploadReceiptShipping(token, orderId, noResi, foto_resi)
     }
 }
