@@ -6,6 +6,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepositor
 import com.isfa.sistempemasarankerajinankulitadmin.ui.addproduct.AddProductViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.incoming_order.IncomingOrderViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.manage_product.ManageProductViewModel
+import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.order_history.OrderHistoryViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.profile.ProfileViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.editproduct.EditProductViewModel
@@ -45,6 +46,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(ReceiptShippingViewModel::class.java) -> {
                 ReceiptShippingViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(OrderHistoryViewModel::class.java) -> {
+                OrderHistoryViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

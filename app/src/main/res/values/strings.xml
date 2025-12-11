@@ -150,6 +150,7 @@
     <string name="no_res">Input Nomor Resi</string>
     <string name="bukti_no_resi">GDAS23414352</string>
     <string name="upload_receipt">Upload Resi Pengiriman</string>
+    <string name="empty_history">Belum ada History</string>
 
 
     <!-- Category Recycler View -->

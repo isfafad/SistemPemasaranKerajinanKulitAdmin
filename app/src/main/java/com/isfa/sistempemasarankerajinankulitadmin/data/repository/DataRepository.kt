@@ -7,6 +7,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductRe
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetHistoryOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
@@ -88,5 +89,9 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun uploadReceiptShipping(token: String, orderId: Int, noResi : RequestBody, foto_resi: MultipartBody.Part) : UploadReceiptShippingResponse {
         return apiService.uploadReceiptShipping(token, orderId, noResi, foto_resi)
+    }
+
+    suspend fun getOrderHistory(token: String) : GetHistoryOrderResponse {
+        return apiService.getOrderHistory(token)
     }
 }

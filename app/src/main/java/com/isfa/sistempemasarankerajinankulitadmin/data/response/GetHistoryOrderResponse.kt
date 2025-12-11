@@ -1,0 +1,72 @@
+package com.isfa.sistempemasarankerajinankulitadmin.data.response
+
+import com.google.gson.annotations.SerializedName
+
+data class GetHistoryOrderResponse(
+
+	@field:SerializedName("meta")
+	val meta: MetaGetHistoryOrder? = null,
+
+	@field:SerializedName("results")
+	val results: List<ResultsItemGetHistoryOrder?>? = null
+)
+
+data class MetaGetHistoryOrder(
+
+	@field:SerializedName("success")
+	val success: Boolean? = null,
+
+	@field:SerializedName("message")
+	val message: String? = null
+)
+
+data class ResultsItemGetHistoryOrder(
+
+	@field:SerializedName("date")
+	val date: String? = null,
+
+	@field:SerializedName("metode_pembayaran")
+	val metodePembayaran: String? = null,
+
+	@field:SerializedName("total_barang")
+	val totalBarang: Int? = null,
+
+	@field:SerializedName("total_ongkir")
+	val totalOngkir: Int? = null,
+
+	@field:SerializedName("id_pesanan")
+	val idPesanan: Int? = null,
+
+	@field:SerializedName("no_hp")
+	val noHp: String? = null,
+
+	@field:SerializedName("item_pesanan_selesai")
+	val itemPesananSelesai: List<ItemPesananSelesaiItem?>? = null,
+
+	@field:SerializedName("name")
+	val name: String? = null,
+
+	@field:SerializedName("id")
+	val id: Int? = null,
+
+	@field:SerializedName("total_bayar")
+	val totalBayar: Int? = null,
+
+	@field:SerializedName("alamat")
+	val alamat: String? = null,
+
+	@field:SerializedName("status")
+	val status: String? = null
+)
+
+data class ItemPesananSelesaiItem(
+
+	@field:SerializedName("jumlah")
+	val jumlah: Int? = null,
+
+	@field:SerializedName("harga_satuan")
+	val hargaSatuan: Int? = null,
+
+	@field:SerializedName("name")
+	val name: String? = null
+)

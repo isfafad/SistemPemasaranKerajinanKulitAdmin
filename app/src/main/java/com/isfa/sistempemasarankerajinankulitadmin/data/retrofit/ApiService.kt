@@ -7,6 +7,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductRe
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetHistoryOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
@@ -141,4 +142,9 @@ interface ApiService {
         @Part("no_resi") noResi: RequestBody,
         @Part foto_resi: MultipartBody.Part
     ): UploadReceiptShippingResponse
+
+    @GET("admin/gethistory/order")
+    suspend fun getOrderHistory(
+        @Header("Authorization") token: String
+    ): GetHistoryOrderResponse
 }
