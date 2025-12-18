@@ -9,6 +9,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProd
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetHistoryOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetOneReceiptOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
@@ -93,5 +94,9 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun getOrderHistory(token: String) : GetHistoryOrderResponse {
         return apiService.getOrderHistory(token)
+    }
+
+    suspend fun getOneReceiptOrder(token: String, historyId: Int) : GetOneReceiptOrderResponse {
+        return apiService.getOneReceiptOrder(token, historyId)
     }
 }

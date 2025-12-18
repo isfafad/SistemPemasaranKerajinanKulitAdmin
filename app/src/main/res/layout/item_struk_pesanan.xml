@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -21,7 +22,7 @@
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/tv_struk_produk_pesanan">
         <TextView
-            android:id="@+id/tv_struk_total_produk"
+            android:id="@+id/tv_struk_jumlah"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/struk_total_suatu_produk_pesanan"
@@ -35,7 +36,7 @@
             android:layout_height="wrap_content"
             android:text=" x "
             android:textColor="@color/black"
-            app:layout_constraintStart_toEndOf="@+id/tv_struk_total_produk"
+            app:layout_constraintStart_toEndOf="@+id/tv_struk_jumlah"
             app:layout_constraintTop_toTopOf="parent"
             />
         <TextView
@@ -48,7 +49,7 @@
             app:layout_constraintTop_toTopOf="parent"
             />
         <TextView
-            android:id="@+id/struk_waktu"
+            android:id="@+id/tv_struk_total_harga_produk"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/struk_string_format_harga_produk"

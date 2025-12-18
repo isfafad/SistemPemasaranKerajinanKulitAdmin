@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.receipt.ReceiptActivity">
+    tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.receipt_order.OneReceiptOrderActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar_receipt"
@@ -109,7 +109,7 @@
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/tv_struk_pembatas_1">
             <TextView
-                android:id="@+id/struk_tanggal"
+                android:id="@+id/tv_struk_tanggal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/struk_tanggal"
@@ -118,7 +118,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 />
             <TextView
-                android:id="@+id/struk_waktu"
+                android:id="@+id/tv_struk_waktu"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/struk_waktu"
@@ -145,6 +145,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
+            android:layout_marginBottom="8dp"
             tools:listitem="@layout/item_struk_pesanan"
             tools:itemCount="3"
             app:layout_constraintStart_toStartOf="parent"
@@ -165,10 +166,34 @@
             />
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/cl_struk_subtotal"
+            android:id="@+id/cl_struk_ongkir"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/tv_pembatas_3">
+            <TextView
+                android:id="@+id/struk_ongkir"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/struk_ongkir"
+                android:textColor="@color/black"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+            <TextView
+                android:id="@+id/tv_struk_harga_ongkir"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/struk_string_format_ongkir"
+                android:textColor="@color/black"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_struk_subtotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/cl_struk_ongkir">
             <TextView
                 android:id="@+id/struk_subtotal"
                 android:layout_width="wrap_content"
@@ -179,7 +204,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 />
             <TextView
-                android:id="@+id/struk_harga_subtotal"
+                android:id="@+id/tv_struk_harga_subtotal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/struk_string_format_subtotal"
@@ -203,7 +228,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 />
             <TextView
-                android:id="@+id/struk_harga_total"
+                android:id="@+id/tv_struk_harga_total"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/struk_string_format_subtotal"
@@ -227,7 +252,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 />
             <TextView
-                android:id="@+id/struk_isi_metode_pemb"
+                android:id="@+id/tv_struk_isi_metode_pemb"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/cod"
@@ -235,6 +260,17 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:visibility="gone"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

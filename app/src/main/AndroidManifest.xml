@@ -29,7 +29,7 @@
             android:name=".ui.chat.ChatActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.receipt.ReceiptActivity"
+            android:name=".ui.receipt_order.OneReceiptOrderActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"

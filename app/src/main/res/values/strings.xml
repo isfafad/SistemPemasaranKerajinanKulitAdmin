@@ -99,7 +99,7 @@
     <string name="struk_tanggal">2025-03-16</string>
     <string name="struk_waktu">09:54:30</string>
     <string name="struk_total_suatu_produk_pesanan">1</string>
-    <string name="struk_harga_produk_pesanan">125000</string>
+    <string name="struk_harga_produk_pesanan">Rp %1$s</string>
     <string name="struk_subtotal">Sub Total</string>
     <string name="struk_string_format_harga_produk">Rp %1$s</string>
     <string name="struk_string_format_subtotal">Rp %1$s</string>
@@ -151,6 +151,8 @@
     <string name="bukti_no_resi">GDAS23414352</string>
     <string name="upload_receipt">Upload Resi Pengiriman</string>
     <string name="empty_history">Belum ada History</string>
+    <string name="struk_ongkir">Ongkos Kirim</string>
+    <string name="struk_string_format_ongkir">Rp %1$s</string>
 
 
     <!-- Category Recycler View -->
@@ -159,23 +161,23 @@
         <item>Dompet</item>
         <item>Bahan</item>
         <item>Case</item>
-        <item>Jaket</item>
-        <item>Topi</item>
-        <item>Sandal</item>
-        <item>Sepatu</item>
-        <item>Strap</item>
-        <item>Tas</item>
+<!--        <item>Jaket</item>-->
+<!--        <item>Topi</item>-->
+<!--        <item>Sandal</item>-->
+<!--        <item>Sepatu</item>-->
+<!--        <item>Strap</item>-->
+<!--        <item>Tas</item>-->
     </string-array>
     <string-array name="data_photo">
         <item>@drawable/category_sabuk</item>
         <item>@drawable/category_dompet</item>
         <item>@drawable/category_bahan</item>
         <item>@drawable/category_case</item>
-        <item>@drawable/category_jaket</item>
-        <item>@drawable/category_topi</item>
-        <item>@drawable/category_sandal</item>
-        <item>@drawable/category_sepatu</item>
-        <item>@drawable/category_strap</item>
-        <item>@drawable/category_tas</item>
+<!--        <item>@drawable/category_jaket</item>-->
+<!--        <item>@drawable/category_topi</item>-->
+<!--        <item>@drawable/category_sandal</item>-->
+<!--        <item>@drawable/category_sepatu</item>-->
+<!--        <item>@drawable/category_strap</item>-->
+<!--        <item>@drawable/category_tas</item>-->
     </string-array>
 </resources>

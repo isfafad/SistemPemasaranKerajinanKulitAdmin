@@ -17,6 +17,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
 import com.isfa.sistempemasarankerajinankulitadmin.databinding.FragmentOrderHistoryBinding
 import com.isfa.sistempemasarankerajinankulitadmin.ui.ViewModelFactory
 import com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatActivity
+import com.isfa.sistempemasarankerajinankulitadmin.ui.receipt_order.OneReceiptOrderActivity
 import com.isfa.sistempemasarankerajinankulitadmin.ui.receipt_shipping.ReceiptShippingActivity
 
 class OrderHistoryFragment : Fragment() {
@@ -62,14 +63,14 @@ class OrderHistoryFragment : Fragment() {
     }
 
     private fun navigateToCetakStruk(item: ResultsItemGetHistoryOrder) {
-        val intent = Intent(requireActivity(), ReceiptShippingActivity::class.java)
-        intent.putExtra(ReceiptShippingActivity.EXTRAIDORDER, item.id)
+        val intent = Intent(requireActivity(), OneReceiptOrderActivity::class.java)
+        intent.putExtra(OneReceiptOrderActivity.EXTRAIDHISTORY, item.id)
         startActivity(intent)
     }
 
     private fun navigateToChat(item: ResultsItemGetHistoryOrder) {
         val intent = Intent(requireActivity(), ChatActivity::class.java)
-        intent.putExtra(ChatActivity.EXTRAIDORDER, item.id)
+        intent.putExtra(ChatActivity.EXTRAIDORDER, item.idPesanan)
         startActivity(intent)
     }
 

@@ -29,11 +29,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "BASE_URL", "\"http://151.240.0.145:8080/\"")
+            buildConfigField("String", "BASE_URL", "\"http://85.211.245.52:8080/\"")
         }
 
         getByName("debug") {
-            buildConfigField("String", "BASE_URL", "\"http://151.240.0.145:8080/\"")
+            buildConfigField("String", "BASE_URL", "\"http://85.211.245.52:8080/\"")
         }
     }
     compileOptions {

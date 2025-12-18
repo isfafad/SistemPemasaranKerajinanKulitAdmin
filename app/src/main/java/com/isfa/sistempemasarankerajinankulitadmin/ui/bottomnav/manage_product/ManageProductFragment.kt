@@ -80,15 +80,16 @@ class ManageProductFragment : Fragment() {
             if (resultsItem != null) {
                 showRecyclerList(resultsItem)
             }
-
-            manageProductViewModel.message.observe(viewLifecycleOwner) { message ->
-                Toast.makeText(requireActivity(), message, Toast.LENGTH_SHORT).show()
-            }
-
-            manageProductViewModel.error.observe(viewLifecycleOwner) { errorMsg ->
-                Log.e("ManageProdutFragment", "Error: $errorMsg")
-            }
         }
+
+        manageProductViewModel.message.observe(viewLifecycleOwner) { message ->
+            Toast.makeText(requireActivity(), message, Toast.LENGTH_SHORT).show()
+        }
+
+        manageProductViewModel.error.observe(viewLifecycleOwner) { errorMsg ->
+            Log.e("ManageProdutFragment", "Error: $errorMsg")
+        }
+
     }
 
     private fun showRecyclerList(results: List<ResultsItemGetAllProduct?>) {

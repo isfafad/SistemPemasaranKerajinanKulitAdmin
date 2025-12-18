@@ -9,6 +9,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProd
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetHistoryOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetOneReceiptOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
@@ -147,4 +148,10 @@ interface ApiService {
     suspend fun getOrderHistory(
         @Header("Authorization") token: String
     ): GetHistoryOrderResponse
+
+    @GET("admin/gethistory/order/getreceipt/{id_history}")
+    suspend fun getOneReceiptOrder(
+        @Header("Authorization") token: String,
+        @Path("id_history") idHistory: Int
+    ): GetOneReceiptOrderResponse
 }
