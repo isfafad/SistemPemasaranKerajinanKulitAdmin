@@ -73,6 +73,7 @@ dependencies {
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
     implementation("io.coil-kt:coil:2.5.0")
     implementation("com.pusher:pusher-java-client:2.4.2")
+    implementation("com.github.DantSu:ESCPOS-ThermalPrinter-Android:3.3.0")
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.scenecore)

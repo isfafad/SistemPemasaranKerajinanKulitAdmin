@@ -29,7 +29,10 @@ data class ItemPesananSelesaiItemOneReceiptOrder(
 	val hargaSatuan: Int? = null,
 
 	@field:SerializedName("name")
-	val name: String? = null
+	val name: String? = null,
+
+	@field:SerializedName("total")
+	val total: Int? = null
 )
 
 data class ResultsGetOneReceiptOrder(
