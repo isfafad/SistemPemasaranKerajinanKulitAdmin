@@ -3,6 +3,7 @@ package com.isfa.sistempemasarankerajinankulitadmin.data.repository
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.AddProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ChangePasswordResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ConfirmPaymentResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.CreateOrderStatusResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
@@ -10,6 +11,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetHistoryOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetOneReceiptOrderResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetOrderStatusResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
@@ -90,6 +92,14 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun uploadReceiptShipping(token: String, orderId: Int, noResi : RequestBody, foto_resi: MultipartBody.Part) : UploadReceiptShippingResponse {
         return apiService.uploadReceiptShipping(token, orderId, noResi, foto_resi)
+    }
+
+    suspend fun getOrderStatus(token: String, orderId: Int) : GetOrderStatusResponse {
+        return apiService.getOrderStatus(token, orderId)
+    }
+
+    suspend fun createOrderStatus(token: String, orderId: Int, status: String) : CreateOrderStatusResponse {
+        return apiService.createOrderStatus(token, orderId, status)
     }
 
     suspend fun getOrderHistory(token: String) : GetHistoryOrderResponse {

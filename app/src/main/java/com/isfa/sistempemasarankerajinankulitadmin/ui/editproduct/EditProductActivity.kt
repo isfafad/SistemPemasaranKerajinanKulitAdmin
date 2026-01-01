@@ -170,7 +170,7 @@ class EditProductActivity : AppCompatActivity() {
 
         editProductViewModel.messageDeleteProduct.observe(this) { message ->
             if (message != null) {
-                showToast("Produk berhasil dihapus!")
+                showToast(message)
 
                 Handler(Looper.getMainLooper()).postDelayed({
                     val intent = Intent(this@EditProductActivity, MainActivity::class.java)

@@ -38,9 +38,10 @@ class IncomingOrderFragment : Fragment() {
         TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
             tab.text = when (position) {
                 0 -> "Menunggu Pembayaran/\nMenunggu Pertemuan Janji"
-                1 -> "Pengemasan"
-                2 -> "Pengiriman"
-                3 -> "Selesai"
+                1 -> "Verifikasi"
+                2 -> "Pengemasan"
+                3 -> "Pengiriman"
+                4 -> "Selesai"
                 else -> ""
             }
         }.attach()

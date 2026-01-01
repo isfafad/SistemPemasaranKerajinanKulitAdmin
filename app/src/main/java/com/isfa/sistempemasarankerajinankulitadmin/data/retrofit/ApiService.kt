@@ -3,6 +3,7 @@ package com.isfa.sistempemasarankerajinankulitadmin.data.retrofit
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.AddProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ChangePasswordResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ConfirmPaymentResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.CreateOrderStatusResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
@@ -10,6 +11,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetHistoryOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetIncomingAllOrderResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetOneReceiptOrderResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetOrderStatusResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
@@ -143,6 +145,20 @@ interface ApiService {
         @Part("no_resi") noResi: RequestBody,
         @Part foto_resi: MultipartBody.Part
     ): UploadReceiptShippingResponse
+
+    @GET("admin/getincoming/order/getgivestatus/{id_order}")
+    suspend fun getOrderStatus(
+        @Header("Authorization") token: String,
+        @Path("id_order") orderId: Int
+    ): GetOrderStatusResponse
+
+    @FormUrlEncoded
+    @POST("admin/getincoming/order/createstatus/{id_order}")
+    suspend fun createOrderStatus(
+        @Header("Authorization") token: String,
+        @Path("id_order") orderId: Int,
+        @Field("status") status: String
+    ): CreateOrderStatusResponse
 
     @GET("admin/gethistory/order")
     suspend fun getOrderHistory(

@@ -148,7 +148,7 @@ class ReceiptShippingActivity : AppCompatActivity() {
             binding.btnUploadReceiptShipping.text = "Ganti Resi Pengiriman"
         } else {
             // Belum ada gambar → tampilkan placeholder
-            binding.ibProofFotoReceiptShipping.setImageResource(R.drawable.placeholder)
+            binding.ibProofFotoReceiptShipping.setImageResource(R.drawable.default_foto)
             binding.btnUploadReceiptShipping.text = "Upload Resi Pengiriman"
             binding.btnUploadReceiptShipping.isEnabled = false
         }
@@ -305,7 +305,7 @@ class ReceiptShippingActivity : AppCompatActivity() {
         }
 
         binding.ibProofFotoReceiptShipping.load(BASE_URL + "images/" + imageUrl) {
-            placeholder(R.drawable.placeholder)
+            placeholder(R.drawable.default_foto)
             error(R.drawable.error_image)
             crossfade(true)
         }

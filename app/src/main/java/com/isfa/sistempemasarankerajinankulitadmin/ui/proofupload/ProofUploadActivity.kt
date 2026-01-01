@@ -129,7 +129,7 @@ class ProofUploadActivity : AppCompatActivity() {
         }
 
         binding.ivProofOfPayment.load(BASE_URL + "images/" + imageUrl) {
-            placeholder(R.drawable.placeholder)
+            placeholder(R.drawable.default_foto)
             error(R.drawable.error_image)
             crossfade(true)
         }

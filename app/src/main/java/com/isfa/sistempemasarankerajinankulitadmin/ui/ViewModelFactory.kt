@@ -10,6 +10,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.order_history.Or
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.profile.ProfileViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.editproduct.EditProductViewModel
+import com.isfa.sistempemasarankerajinankulitadmin.ui.givestatus.GiveStatusViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.login.LoginViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.proofupload.ProofUploadViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.receipt_order.OneReceiptOrderViewModel
@@ -50,6 +51,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(OrderHistoryViewModel::class.java) -> {
                 OrderHistoryViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(GiveStatusViewModel::class.java) -> {
+                GiveStatusViewModel(repository) as T
             }
             modelClass.isAssignableFrom(OneReceiptOrderViewModel::class.java) -> {
                 OneReceiptOrderViewModel(repository) as T

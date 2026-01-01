@@ -9,7 +9,7 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.receipt_order.OneReceiptOrderActivity">
+        tools:context="com.isfa.sistempemasarankerajinankulitadmin.ui.receipt_order.OneReceiptOrderActivity2">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/appbar_receipt"

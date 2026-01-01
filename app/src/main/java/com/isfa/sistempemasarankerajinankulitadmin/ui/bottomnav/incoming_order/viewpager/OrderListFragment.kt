@@ -18,6 +18,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.databinding.FragmentOrderList
 import com.isfa.sistempemasarankerajinankulitadmin.ui.ViewModelFactory
 import com.isfa.sistempemasarankerajinankulitadmin.ui.bottomnav.incoming_order.IncomingOrderViewModel
 import com.isfa.sistempemasarankerajinankulitadmin.ui.chat.ChatActivity
+import com.isfa.sistempemasarankerajinankulitadmin.ui.givestatus.GiveStatusActivity
 import com.isfa.sistempemasarankerajinankulitadmin.ui.proofupload.ProofUploadActivity
 import com.isfa.sistempemasarankerajinankulitadmin.ui.receipt_shipping.ReceiptShippingActivity
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus.ListIncomingOrderAdapter
@@ -105,7 +106,9 @@ class OrderListFragment : Fragment() {
     }
 
     private fun navigateToBeriStatus(item: ResultsItemIncomingAllOrder) {
-
+        val intent = Intent(requireActivity(), GiveStatusActivity::class.java)
+        intent.putExtra(GiveStatusActivity.EXTRAIDORDER, item.id)
+        startActivity(intent)
     }
 
     private fun getAllOrderStatus() {
@@ -159,9 +162,24 @@ class OrderListFragment : Fragment() {
                 }
             }
 
+            "verifikasi" -> {
+                // Tab 2: Verifikasi
+                // Untuk Paket: Menunggu Verifikasi Admin
+                allOrders.filter { order ->
+                    val status = order?.status?.lowercase() ?: ""
+                    val metodePembayaran = order?.metodePembayaran?.lowercase() ?: ""
+
+                    if (metodePembayaran == "kirim paket") {
+                        status.contains("menunggu verifikasi")
+                    } else {
+                        false
+                    }
+                }
+            }
+
             "pengemasan" -> {
-                // Tab 2: Pengemasan
-                // Untuk Paket: Menunggu Verifikasi Admin, Sedang Dikemas, Pembayaran Gagal
+                // Tab 3: Pengemasan
+                // Untuk Paket: Sedang Dikemas, Pembayaran Gagal
                 allOrders.filter { order ->
                     val status = order?.status?.lowercase() ?: ""
                     val metodePembayaran = order?.metodePembayaran?.lowercase() ?: ""
@@ -178,7 +196,7 @@ class OrderListFragment : Fragment() {
             }
 
             "pengiriman" -> {
-                // Tab 3: Pengiriman
+                // Tab 4: Pengiriman
                 // Hanya untuk Paket
                 allOrders.filter { order ->
                     val status = order?.status?.lowercase() ?: ""
@@ -194,7 +212,7 @@ class OrderListFragment : Fragment() {
             }
 
             "selesai" -> {
-                // Tab 4: Selesai
+                // Tab 5: Selesai
                 // Untuk COD & Paket: Gagal Dan Diterima
                 allOrders.filter { order ->
                     val status = order?.status?.lowercase() ?: ""

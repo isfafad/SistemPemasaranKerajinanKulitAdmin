@@ -153,6 +153,7 @@
     <string name="empty_history">Belum ada History</string>
     <string name="struk_ongkir">Ongkos Kirim</string>
     <string name="struk_string_format_ongkir">Rp %1$s</string>
+    <string name="status_selesai">Pesanan ini Sudah Diterima</string>
 
 
     <!-- Category Recycler View -->
