@@ -9,7 +9,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.isfa.sistempemasarankerajinankulitadmin.R
 import com.isfa.sistempemasarankerajinankulitadmin.data.category.Category
 
-class ListCategoryAdapter(private val listCategory: ArrayList<Category>) : RecyclerView.Adapter<ListCategoryAdapter.ListViewHolder>() {
+class ListCategoryAdapter(
+    private val listCategory: ArrayList<Category>,
+    private val onCategoryClick: (Int) -> Unit
+)  : RecyclerView.Adapter<ListCategoryAdapter.ListViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ListViewHolder {
         val view: View = LayoutInflater.from(parent.context).inflate(R.layout.item_produk_kami_company_profile, parent, false)
@@ -18,13 +21,12 @@ class ListCategoryAdapter(private val listCategory: ArrayList<Category>) : Recyc
 
     override fun getItemCount(): Int = listCategory.size
     override fun onBindViewHolder(holder: ListViewHolder, position: Int) {
-        val (name, photo) = listCategory[position]
+        val (name, photo, id) = listCategory[position]
         holder.imgPhoto.setImageResource(photo)
         holder.tvCategoryName.text = name
+        holder.tvCategoryId.text = id.toString()
         holder.itemView.setOnClickListener {
-//            val intentDetail = Intent(holder.itemView.context, DetailHpActivity::class.java)
-//            intentDetail.putExtra(catalogfr.EXTRA_NAME, name)
-//            holder.itemView.context.startActivity(intentDetail)
+            onCategoryClick(id)
         }
 
     }
@@ -32,5 +34,6 @@ class ListCategoryAdapter(private val listCategory: ArrayList<Category>) : Recyc
     class ListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val imgPhoto: ImageView = itemView.findViewById(R.id.ib_category)
         val tvCategoryName: TextView = itemView.findViewById(R.id.tv_item_category_name)
+        val tvCategoryId: TextView = itemView.findViewById(R.id.tv_item_category_id)
     }
 }

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_filter_main"
+        android:icon="@drawable/ic_filter_list"
+        android:title="Filter"
+        app:showAsAction="always">
+
+        <menu>
+            <item
+                android:id="@+id/filter_bahan"
+                android:title="Bahan" />
+
+            <item
+                android:id="@+id/filter_case"
+                android:title="Case" />
+
+            <item
+                android:id="@+id/filter_dompet"
+                android:title="Dompet" />
+
+            <item
+                android:id="@+id/filter_sabuk"
+                android:title="Sabuk" />
+
+            <item
+                android:id="@+id/filter_sandal"
+                android:title="Sandal" />
+
+            <item
+                android:id="@+id/filter_sepatu"
+                android:title="Sepatu" />
+
+            <item
+                android:id="@+id/filter_strap_jam_tangan"
+                android:title="Strap Jam Tangan" />
+
+            <item
+                android:id="@+id/filter_tas"
+                android:title="Tas" />
+
+            <item
+                android:id="@+id/filter_topi_kulit"
+                android:title="Topi Kulit" />
+
+            <item
+                android:id="@+id/filter_all"
+                android:title="Tampilkan Semua" />
+        </menu>
+    </item>
+
+</menu>

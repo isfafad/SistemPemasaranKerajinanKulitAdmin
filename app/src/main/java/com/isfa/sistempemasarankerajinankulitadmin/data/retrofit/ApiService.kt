@@ -6,6 +6,7 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.ConfirmPaymentR
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.CreateOrderStatusResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.DeleteProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetAllProductResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryFilterProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetCategoryProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetHistoryOrderResponse
@@ -55,6 +56,12 @@ interface ApiService {
     suspend fun getAllProdut(
         @Header("Authorization") token: String,
     ) : GetAllProductResponse
+
+    @GET("admin/getallproduct/filter/{id_category}")
+    suspend fun getFilterCategoryProduct(
+        @Header("Authorization") token: String,
+        @Path("id_category") id_category: Int
+    ): GetCategoryFilterProductResponse
 
     @GET("admin/category/product")
     suspend fun getCategoryProduct(

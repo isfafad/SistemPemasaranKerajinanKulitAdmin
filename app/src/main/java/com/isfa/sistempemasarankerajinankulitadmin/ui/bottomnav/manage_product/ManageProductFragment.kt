@@ -9,10 +9,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.isfa.sistempemasarankerajinankulitadmin.R
 import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ResultsItemGetAllProduct
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
@@ -25,7 +27,9 @@ class ManageProductFragment : Fragment() {
     private var _binding: FragmentManageProductBinding? = null
     private val binding get() = _binding!!
     private lateinit var manageProductViewModel: ManageProductViewModel
+    private val sharedViewModel: SharedProductViewModel by activityViewModels()
     private lateinit var recyclerView: RecyclerView
+    private var categoryId: Int? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -52,6 +56,7 @@ class ManageProductFragment : Fragment() {
 
         getAllProduct()
         observeViewModel()
+        setupToolbarMenu()
 
         binding.btnKelolaProdukTambah.setOnClickListener{
             val intent = Intent(requireActivity(), AddProductActivity::class.java)
@@ -90,6 +95,88 @@ class ManageProductFragment : Fragment() {
             Log.e("ManageProdutFragment", "Error: $errorMsg")
         }
 
+    }
+
+    private fun observeSharedViewModel() {
+        sharedViewModel.selectedCategoryId.observe(viewLifecycleOwner) { categoryId ->
+            this.categoryId = categoryId
+            Log.d("ManageProductFragment", "Category ID dari SharedViewModel: $categoryId")
+
+            // Load products setiap kali category ID berubah
+            loadProducts()
+        }
+    }
+
+    private fun setupToolbarMenu() {
+        // Mengakses toolbar dari binding
+        binding.toolbarCart.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.filter_bahan -> {
+                    categoryId = 1
+                    loadProducts()
+                    true
+                }
+                R.id.filter_case -> {
+                    categoryId = 2
+                    loadProducts()
+                    true
+                }
+                R.id.filter_dompet -> {
+                    categoryId = 3
+                    loadProducts()
+                    true
+                }
+                R.id.filter_sabuk -> {
+                    categoryId = 5
+                    loadProducts()
+                    true
+                }
+                R.id.filter_sandal -> {
+                    categoryId = 6
+                    loadProducts()
+                    true
+                }
+                R.id.filter_sepatu -> {
+                    categoryId = 7
+                    loadProducts()
+                    true
+                }
+                R.id.filter_strap_jam_tangan -> {
+                    categoryId = 8
+                    loadProducts()
+                    true
+                }
+                R.id.filter_tas -> {
+                    categoryId = 9
+                    loadProducts()
+                    true
+                }
+                R.id.filter_topi_kulit -> {
+                    categoryId = 10
+                    loadProducts()
+                    true
+                }
+
+                R.id.filter_all -> {
+                    categoryId = null
+                    loadProducts()
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
+    private fun loadProducts() {
+        val sharedPrefToken = requireActivity()
+            .getSharedPreferences("TokenAdminPref", Context.MODE_PRIVATE)
+        val token = sharedPrefToken.getString("token", null)
+
+        if (token != null) {
+            manageProductViewModel.loadProducts("Bearer $token", categoryId)
+        } else {
+            Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun showRecyclerList(results: List<ResultsItemGetAllProduct?>) {
