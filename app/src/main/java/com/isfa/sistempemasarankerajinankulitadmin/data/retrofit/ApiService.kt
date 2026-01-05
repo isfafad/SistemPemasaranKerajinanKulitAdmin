@@ -15,8 +15,10 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetOrderStatusR
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.LivechatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendLivechatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.UpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.UploadReceiptShippingResponse
 import okhttp3.MultipartBody
@@ -170,4 +172,18 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Path("id_history") idHistory: Int
     ): GetOneReceiptOrderResponse
+
+    @GET("admin/livechat/history/{room_id}")
+    suspend fun getLivechatHistory(
+        @Header("Authorization") token: String,
+        @Path("room_id") roomId: Int
+    ): LivechatResponse
+
+    @FormUrlEncoded
+    @POST("admin/send/messagelivechat/{room_id}")
+    suspend fun sendLivechatMessage(
+        @Header("Authorization") token: String,
+        @Path("room_id") roomId: Int,
+        @Field("message") message : String,
+    ): SendLivechatResponse
 }

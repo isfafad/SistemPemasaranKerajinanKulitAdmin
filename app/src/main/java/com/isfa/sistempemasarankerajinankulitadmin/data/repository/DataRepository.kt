@@ -15,8 +15,10 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetOrderStatusR
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.GetUpdateProductResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.LivechatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendChatResponse
+import com.isfa.sistempemasarankerajinankulitadmin.data.response.SendLivechatResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.UpdateProductResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.UploadReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiService
@@ -108,5 +110,13 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun getOneReceiptOrder(token: String, historyId: Int) : GetOneReceiptOrderResponse {
         return apiService.getOneReceiptOrder(token, historyId)
+    }
+
+    suspend fun getLivechat(token: String, roomId: Int): LivechatResponse {
+        return apiService.getLivechatHistory(token, roomId)
+    }
+
+    suspend fun sendLivechatMessage(token: String, roomId: Int, message: String): SendLivechatResponse {
+        return apiService.sendLivechatMessage(token, roomId, message)
     }
 }

@@ -7,7 +7,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.isfa.sistempemasarankerajinankulitadmin.R
-import com.isfa.sistempemasarankerajinankulituser.data.category.Category
+import com.isfa.sistempemasarankerajinankulitadmin.data.category.Category
 
 class ListCategoryAdapter(private val listCategory: ArrayList<Category>) : RecyclerView.Adapter<ListCategoryAdapter.ListViewHolder>() {
 

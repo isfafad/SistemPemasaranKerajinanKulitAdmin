@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulituser.data.category
+package com.isfa.sistempemasarankerajinankulitadmin.data.category
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
