@@ -46,7 +46,7 @@
         android:layout_marginTop="25dp"
         android:layout_marginEnd="40dp"
         android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toTopOf="@+id/btn_kelola_produk_tambah"
+        app:layout_constraintBottom_toTopOf="@+id/btn_history_cetak_laporan"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/appbar_order_history" />
@@ -58,7 +58,7 @@
         android:orientation="vertical"
         android:gravity="center"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/btn_kelola_produk_tambah"
+        app:layout_constraintBottom_toTopOf="@+id/btn_history_cetak_laporan"
         app:layout_constraintTop_toBottomOf="@+id/appbar_order_history"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -90,7 +90,7 @@
     </LinearLayout>
 
     <Button
-        android:id="@+id/btn_kelola_produk_tambah"
+        android:id="@+id/btn_history_cetak_laporan"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
@@ -98,7 +98,7 @@
         android:textSize="14sp"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
-        android:layout_marginBottom="50dp"
+        android:layout_marginBottom="20dp"
         android:text="Cetak Laporan"
         android:fontFamily="@font/plus_jakarta_sans_bold"
         android:textAllCaps="false"

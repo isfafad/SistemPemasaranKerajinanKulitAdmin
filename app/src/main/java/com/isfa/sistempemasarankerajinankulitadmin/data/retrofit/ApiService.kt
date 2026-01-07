@@ -24,6 +24,8 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.UpdateProductRe
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.UploadReceiptShippingResponse
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import okhttp3.ResponseBody
+import retrofit2.Response
 import retrofit2.http.DELETE
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
@@ -34,6 +36,7 @@ import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Part
 import retrofit2.http.Path
+import retrofit2.http.Streaming
 
 interface ApiService {
     @FormUrlEncoded
@@ -193,4 +196,11 @@ interface ApiService {
         @Path("room_id") roomId: Int,
         @Field("message") message : String,
     ): SendLivechatResponse
+
+    @GET("admin/gethistory/order/pdf")
+    @Streaming
+    suspend fun downloadOrderHistoryPdf(
+        @Header("Authorization") token: String
+    ): Response<ResponseBody>
+
 }

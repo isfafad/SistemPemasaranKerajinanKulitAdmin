@@ -9,6 +9,8 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepositor
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ItemPesananSelesaiItemOneReceiptOrder
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ResultsGetOneReceiptOrder
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import retrofit2.HttpException
 
 class OneReceiptOrderViewModel (private val repository: DataRepository): ViewModel() {
 
@@ -35,9 +37,19 @@ class OneReceiptOrderViewModel (private val repository: DataRepository): ViewMod
 
                 _dataOneReceiptOrder.value = response.results
                 _dataItemProduk.value = response.results?.itemPesananSelesai!!
-                _message.value = response.meta?.message!!
+//                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponseGetOneReceiptOrderSukses: $response")
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                _message.value = errorMessage
+                Log.e(TAG, "CekResponseError: $errorMessage")
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 _message.value = e.message.toString()

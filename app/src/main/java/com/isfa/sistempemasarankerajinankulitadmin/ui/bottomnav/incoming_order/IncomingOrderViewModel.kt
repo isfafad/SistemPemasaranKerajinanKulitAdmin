@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import com.isfa.sistempemasarankerajinankulitadmin.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ResultsItemIncomingAllOrder
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import retrofit2.HttpException
 
 class IncomingOrderViewModel (private val repository: DataRepository): ViewModel() {
 
@@ -30,9 +32,19 @@ class IncomingOrderViewModel (private val repository: DataRepository): ViewModel
                 val response = repository.getAllOrders(token)
 
                 _data.value = response.results?: emptyList()
-                _message.value = response.meta?.message!!
+//                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponseSukses: $response")
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                _message.value = errorMessage
+                Log.e(TAG, "CekResponseError: $errorMessage")
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 _message.value = e.message.toString()

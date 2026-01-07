@@ -25,6 +25,8 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.UploadReceiptSh
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiService
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import okhttp3.ResponseBody
+import retrofit2.Response
 
 class DataRepository private constructor(private val apiService: ApiService) {
     companion object {
@@ -123,5 +125,9 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun sendLivechatMessage(token: String, roomId: Int, message: String): SendLivechatResponse {
         return apiService.sendLivechatMessage(token, roomId, message)
+    }
+
+    suspend fun downloadOrderHistoryPdf(token: String): Response<ResponseBody> {
+        return apiService.downloadOrderHistoryPdf(token)
     }
 }

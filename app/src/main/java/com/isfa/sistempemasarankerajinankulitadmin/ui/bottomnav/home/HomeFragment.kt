@@ -58,10 +58,14 @@ class HomeFragment : Fragment(), View.OnClickListener {
         val dataPhoto = resources.obtainTypedArray(R.array.data_photo)
         val dataCategoryId = resources.getIntArray(R.array.data_catagory_id)
         val listCategory = ArrayList<Category>()
-        for (i in dataCategoryName.indices) {
+
+        val size = minOf(dataCategoryName.size, dataPhoto.length())
+
+        for (i in 0 until size) {
             val oneCategory = Category(dataCategoryName[i], dataPhoto.getResourceId(i, -1), dataCategoryId[i])
             listCategory.add(oneCategory)
         }
+
         dataPhoto.recycle()
         return listCategory
     }
@@ -85,7 +89,9 @@ class HomeFragment : Fragment(), View.OnClickListener {
         if (v != null) {
             when (v.id){
                 R.id.btn_manage_produk -> {
-                    val bottomNavView = requireActivity().findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.nav_view)
+                    sharedViewModel.clearCategoryId()
+                    val bottomNavView = requireActivity()
+                        .findViewById<BottomNavigationView>(R.id.nav_view)
                     bottomNavView.selectedItemId = R.id.navigation_manage_product
                 }
                 R.id.btn_livechat -> {

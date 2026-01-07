@@ -10,6 +10,8 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.MetaConfirmPaym
 import com.isfa.sistempemasarankerajinankulitadmin.data.response.ResultsProofOfPayment
 import kotlinx.coroutines.launch
 import okhttp3.MultipartBody
+import org.json.JSONObject
+import retrofit2.HttpException
 
 class ProofUploadViewModel (private val repository: DataRepository) : ViewModel(){
 
@@ -41,6 +43,16 @@ class ProofUploadViewModel (private val repository: DataRepository) : ViewModel(
                 _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponse Sukses: $response")
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                _message.value = errorMessage
+                Log.e(TAG, "CekResponseError: $errorMessage")
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 _message.value = e.message.toString()

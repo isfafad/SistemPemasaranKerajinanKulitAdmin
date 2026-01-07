@@ -25,27 +25,6 @@ class ManageProductViewModel (private val repository: DataRepository): ViewModel
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
-    fun getAllProduct(token : String) {
-        viewModelScope.launch {
-            _loading.value = true
-            try {
-                val response = repository.getAllProduct(token)
-
-                _data.value = response.results?: emptyList()
-                _message.value = response.meta?.message!!
-                Log.d(TAG, "CekResponseSukses: $response")
-
-            } catch (e: Exception) {
-                _error.value = e.message.toString()
-                _message.value = e.message.toString()
-                Log.e(TAG, "CekResponseError: ${e.message.toString()}")
-
-            } finally {
-                _loading.value = false
-            }
-        }
-    }
-
     fun loadProducts(token: String, categoryId: Int? = null) {
         viewModelScope.launch {
             _loading.value = true

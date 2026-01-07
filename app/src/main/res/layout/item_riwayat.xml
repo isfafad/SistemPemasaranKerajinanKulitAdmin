@@ -9,7 +9,7 @@
     android:orientation="horizontal"
     android:elevation="12dp"
     android:layout_marginBottom="12dp"
-    android:padding="20dp">
+    android:padding="15dp">
 
     <LinearLayout
         android:id="@+id/iv_riwayat_subjud_1"
@@ -175,54 +175,56 @@
         android:layout_marginTop="5dp"
         android:layout_marginEnd="16dp"
         android:layout_marginStart="8dp"
-        android:layout_marginBottom="16dp"
         tools:listitem="@layout/item_detail_pesanan"
         tools:itemCount="3"
         card_view:layout_constraintStart_toStartOf="parent"
-        card_view:layout_constraintTop_toBottomOf="@+id/tv_riwayat_subjud_2" />
+        card_view:layout_constraintTop_toBottomOf="@+id/tv_riwayat_subjud_2"/>
 
-    <RelativeLayout
-        android:layout_width="match_parent"
+    <LinearLayout
+        android:id="@+id/ll_riwayat_btn_chat_resi"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="8dp"
-        card_view:layout_constraintBottom_toBottomOf="parent"
-        card_view:layout_constraintEnd_toEndOf="parent"
+        android:orientation="horizontal"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        card_view:layout_constraintTop_toBottomOf="@+id/rvDetailPesanan"
         card_view:layout_constraintStart_toStartOf="parent"
-        card_view:layout_constraintTop_toBottomOf="@+id/rvDetailPesanan">
+        card_view:layout_constraintEnd_toEndOf="parent">
 
-        <ImageButton
+        <Button
             android:id="@+id/btn_riwayat_chat"
-            android:layout_width="wrap_content"
-            android:layout_height="35dp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginEnd="8dp"
-            android:layout_toStartOf="@+id/btn_riwayat_bukti_transfer"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/black"
             android:textSize="12sp"
-            android:background="@drawable/btn_chat"
-            android:layout_alignParentTop="true"
+            android:text="@string/chat"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textAllCaps="false"
-            android:textColor="@color/black"/>
+            card_view:cornerRadius="15dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            card_view:backgroundTint="@color/biru_chat"
+            android:letterSpacing="0"/>
 
-        <ImageButton
-            android:id="@+id/btn_riwayat_bukti_transfer"
-            android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            android:layout_marginEnd="8dp"
-            android:layout_toStartOf="@+id/btn_riwayat_cetak_struk"
-            android:textSize="12sp"
-            android:background="@drawable/btn_bukti_transfer"
-            android:layout_alignParentTop="true"
-            android:textAllCaps="false"
-            android:textColor="@color/black"/>
-
-        <ImageButton
+        <Button
             android:id="@+id/btn_riwayat_cetak_struk"
-            android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            android:layout_alignParentEnd="true"
-            android:layout_marginEnd="1dp"
-            android:textSize="17sp"
-            android:layout_alignParentTop="true"
-            android:background="@drawable/btn_cetak_struk"
-            android:textAllCaps="false" />
-    </RelativeLayout>
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:text="@string/cetak_struk"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
+            card_view:cornerRadius="15dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            card_view:backgroundTint="@color/hijau_cetak_struk"
+            android:letterSpacing="0"/>
+
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

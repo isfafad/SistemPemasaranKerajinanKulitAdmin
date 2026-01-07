@@ -11,6 +11,8 @@ import com.isfa.sistempemasarankerajinankulitadmin.data.response.ResultsUploadRe
 import kotlinx.coroutines.launch
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import org.json.JSONObject
+import retrofit2.HttpException
 
 class ReceiptShippingViewModel (private val repository: DataRepository) : ViewModel(){
 
@@ -36,9 +38,19 @@ class ReceiptShippingViewModel (private val repository: DataRepository) : ViewMo
                 val response = repository.getReceiptShipping(token, idOrder)
 
                 _data.value = response.results
-                _message.value = response.meta?.message!!
+//                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponse Sukses: $response")
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                _message.value = errorMessage
+                Log.e(TAG, "CekResponseError: $errorMessage")
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 _message.value = e.message.toString()

@@ -28,7 +28,6 @@ class ManageProductFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var manageProductViewModel: ManageProductViewModel
     private val sharedViewModel: SharedProductViewModel by activityViewModels()
-    private lateinit var recyclerView: RecyclerView
     private var categoryId: Int? = null
 
     override fun onCreateView(
@@ -46,17 +45,14 @@ class ManageProductFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val apiService = ApiConfig.getApiService()
-        val repository = DataRepository.getInstance(apiService)
-        val factory = ViewModelFactory(repository)
-        manageProductViewModel = ViewModelProvider(this, factory).get(ManageProductViewModel::class.java)
-
-        recyclerView = binding.rvKelolaProduk
-        recyclerView.layoutManager = LinearLayoutManager(requireActivity())
-
-        getAllProduct()
+        setupViewModel()
+        observeSharedViewModel()
         observeViewModel()
         setupToolbarMenu()
+
+        if (sharedViewModel.selectedCategoryId.value == null) {
+            loadProducts()
+        }
 
         binding.btnKelolaProdukTambah.setOnClickListener{
             val intent = Intent(requireActivity(), AddProductActivity::class.java)
@@ -64,14 +60,20 @@ class ManageProductFragment : Fragment() {
         }
     }
 
+    private fun setupViewModel() {
+        val apiService = ApiConfig.getApiService()
+        val repository = DataRepository.getInstance(apiService)
+        val factory = ViewModelFactory(repository)
+        manageProductViewModel = ViewModelProvider(this, factory)[ManageProductViewModel::class.java]
+    }
 
-    private fun getAllProduct(){
-        val sharedPrefToken = requireActivity().getSharedPreferences("TokenAdminPref", Context.MODE_PRIVATE)
-        val token = sharedPrefToken.getString("token", null)
-        if (token != null){
-            manageProductViewModel.getAllProduct("Bearer $token")
-        } else {
-            Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
+    private fun observeSharedViewModel() {
+        sharedViewModel.selectedCategoryId.observe(viewLifecycleOwner) { categoryId ->
+            this.categoryId = categoryId
+            Log.d("ManageProductFragment", "Category ID dari SharedViewModel: $categoryId")
+
+            // Load products setiap kali category ID berubah
+            loadProducts()
         }
     }
 
@@ -82,8 +84,10 @@ class ManageProductFragment : Fragment() {
         }
 
         manageProductViewModel.data.observe(viewLifecycleOwner) { resultsItem ->
-            if (resultsItem != null) {
+            if (resultsItem.isNotEmpty()) {
                 showRecyclerList(resultsItem)
+            } else {
+                Toast.makeText(requireActivity(), "Tidak ada produk", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -95,16 +99,6 @@ class ManageProductFragment : Fragment() {
             Log.e("ManageProdutFragment", "Error: $errorMsg")
         }
 
-    }
-
-    private fun observeSharedViewModel() {
-        sharedViewModel.selectedCategoryId.observe(viewLifecycleOwner) { categoryId ->
-            this.categoryId = categoryId
-            Log.d("ManageProductFragment", "Category ID dari SharedViewModel: $categoryId")
-
-            // Load products setiap kali category ID berubah
-            loadProducts()
-        }
     }
 
     private fun setupToolbarMenu() {
@@ -180,6 +174,7 @@ class ManageProductFragment : Fragment() {
     }
 
     private fun showRecyclerList(results: List<ResultsItemGetAllProduct?>) {
+        binding.rvKelolaProduk.layoutManager = LinearLayoutManager(requireActivity())
         val adapter = ListProductAdapter()
         adapter.submitList(results)
         binding.rvKelolaProduk.adapter = adapter
