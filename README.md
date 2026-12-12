@@ -1,4 +1,4 @@
-# Toko Kerajinan Kulit Admin (Prima Semesta Alam)
+# Toko Kerajinan Kulit Admin — CV Prima Semesta Alam
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9.24-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-Min%20SDK%2024%20%7C%20Target%20SDK%2034-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
@@ -6,7 +6,7 @@
 [![AGP](https://img.shields.io/badge/AGP-8.7.1-3DDC84?logo=androidstudio&logoColor=white)](https://developer.android.com/build)
 [![Backend](https://img.shields.io/badge/Backend-Go--API--KerajinanKulit-00ADD8?logo=go&logoColor=white)](https://github.com/isfafad/Go-API-KerajinanKulit)
 
-Aplikasi Android **Admin Panel** untuk **Sistem Pemasaran Kerajinan Kulit (Prima Semesta Alam)**. Aplikasi ini digunakan oleh admin toko untuk mengelola katalog produk kerajinan kulit, memantau dan memproses pesanan masuk (COD & Kirim Paket), memverifikasi bukti pembayaran, mengunggah resi pengiriman, berkomunikasi secara *real-time* dengan pembeli, mencetak struk melalui printer thermal Bluetooth (ESC/POS), hingga mengekspor laporan riwayat penjualan dalam format PDF.
+Aplikasi Android **Admin Panel** untuk **Sistem Pemasaran Kerajinan Kulit (CV Prima Semesta Alam)**. Aplikasi ini digunakan oleh admin toko untuk mengelola katalog produk kerajinan kulit, memantau dan memproses pesanan masuk (COD & Kirim Paket), memverifikasi bukti pembayaran, mengunggah resi pengiriman, berkomunikasi secara *real-time* dengan pembeli, mencetak struk melalui printer thermal Bluetooth (ESC/POS), hingga mengekspor laporan riwayat penjualan dalam format PDF.
 
 Aplikasi ini terhubung langsung ke layanan backend REST API:
 - **Backend Repository:** [isfafad/Go-API-KerajinanKulit](https://github.com/isfafad/Go-API-KerajinanKulit)
@@ -25,7 +25,6 @@ Aplikasi ini terhubung langsung ke layanan backend REST API:
 - [Prasyarat & Instalasi](#prasyarat--instalasi)
 - [Konfigurasi Environment](#konfigurasi-environment)
 - [Izin Aplikasi (Permissions)](#izin-aplikasi-permissions)
-- [Catatan Pengembangan](#catatan-pengembangan)
 
 ---
 
@@ -36,7 +35,7 @@ Aplikasi ini terhubung langsung ke layanan backend REST API:
 - **Profil & Ganti Password (`ProfileFragment`, `ChangePasswordFragment`)**: Admin dapat mengganti kata sandi melalui dialog khusus serta melakukan logout yang otomatis membersihkan sesi token lokal.
 
 ### 2. Beranda & Profil Perusahaan (`HomeFragment`)
-- Menampilkan informasi profil **Prima Semesta Alam**, keunggulan produk, testimoni pelanggan, serta informasi kontak toko.
+- Menampilkan informasi profil **CV Prima Semesta Alam**, keunggulan produk, testimoni pelanggan, serta informasi kontak toko.
 - **Pintasan Kategori Produk**: Pilihan kategori unggulan (*Sabuk*, *Dompet*, *Bahan*, *Case*) yang terhubung dengan `SharedProductViewModel` untuk langsung memfilter daftar produk di halaman **Kelola Produk**.
 - **Akses Cepat Live Chat**: Membuka ruang percakapan konsultasi/pesanan kustom bersama pelanggan secara *real-time*.
 
@@ -330,17 +329,6 @@ Izin yang dideklarasikan di `app/src/main/AndroidManifest.xml`:
 | `WRITE_EXTERNAL_STORAGE` (max SDK 28) | Penyimpanan sementara file pada perangkat Android lawas |
 | `BLUETOOTH`, `BLUETOOTH_ADMIN` | Koneksi printer thermal pada Android 11 ke bawah |
 | `BLUETOOTH_CONNECT`, `BLUETOOTH_SCAN` | Koneksi & pemindaian printer thermal pada Android 12+ (API 31+) |
-
----
-
-## Catatan Pengembangan
-
-- **Cleartext HTTP Traffic:** `android:usesCleartextTraffic="true"` saat ini diaktifkan pada `AndroidManifest.xml` untuk memudahkan pengembangan dengan server HTTP berbasis IP. Untuk rilis produksi, sangat disarankan menggunakan **HTTPS** dan menonaktifkan *cleartext traffic*.
-- **Light Mode Terkunci:** `MyApplication.kt` mengatur `AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)` agar tampilan UI tetap konsisten dalam tema terang.
-- **Konfigurasi Keamanan Kredensial:** Untuk kebutuhan produksi, sebaiknya pindahkan konfigurasi `BASE_URL` dan kunci Pusher ke `local.properties` (tidak di-commit ke Git) lalu baca melalui `BuildConfig`.
-- **Sinkronisasi Tab & SharedPreferences:**
-  - Pada `OrderStatusPagerAdapter.kt`, `getItemCount()` saat ini bernilai `4` sementara terdapat 5 mapping posisi tab (0–4); dapat disesuaikan menjadi `5` apabila tab ke-5 (*Selesai*) ingin ditampilkan langsung di `ViewPager2`.
-  - Pada `ChangePasswordFragment.kt`, pembacaan token menggunakan preference `"TokenUserPref"` sedangkan login menyimpan token admin pada `"TokenAdminPref"` — pastikan keduanya diseragamkan saat mengembangkan fitur ganti password lebih lanjut.
 
 ---
 
